@@ -1,58 +1,33 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tiệm Vặt: website bán đồ ăn vặt (DACN)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 13 + Blade, Bootstrap 5.3, Bootstrap Icons và jQuery 3.7 (nạp qua CDN jsDelivr), MySQL.
+Hướng thiết kế, token màu, chữ, khoảng cách và component nằm trong [DESIGN.md](DESIGN.md).
 
-## About Laravel
+## Chạy trên Laragon
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. Tạo CSDL rồi nạp `../snack.sql` (bảng và dữ liệu mẫu). Ví dụ tên CSDL `snackshop_db`.
+2. Sao chép `.env.example` thành `.env` nếu chưa có, chỉnh `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
+   Laragon mặc định dùng cổng 3306. Nếu máy cũng cài WAMP thì cổng 3306 có thể đang bị MySQL của WAMP chiếm, khi đó chạy MySQL của Laragon ở cổng khác (ví dụ 3307) và đặt `DB_PORT` tương ứng.
+3. Cài thư viện và khoá ứng dụng:
+   ```
+   composer install
+   php artisan key:generate
+   ```
+4. (Tuỳ chọn) Thêm 21 món ăn vặt mẫu có đủ phân loại vị, độ cay, khối lượng:
+   ```
+   php artisan db:seed --class=DemoCatalogSeeder
+   ```
+5. Đặt mật khẩu cho các tài khoản mẫu `@snack.local` (admin@snack.local, an@snack.local, binh@snack.local):
+   ```
+   php artisan snack:demo-passwords            # mật khẩu mặc định Snack@123
+   php artisan snack:demo-passwords MatKhauKhac
+   ```
+6. Chạy `php artisan serve` hoặc mở qua virtual host của Laragon (`http://snackshop.test`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Ảnh sản phẩm tải lên được lưu ở `public/uploads/products`. Món chưa có ảnh sẽ hiện nhãn bao bì vẽ bằng chữ.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Chức năng chính
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Khách: tìm kiếm nhiều tiêu chí (từ khoá, danh mục, giá, độ cay, khối lượng, đóng gói, số sao, còn hàng) lọc và phân trang ở phía máy chủ, tải kết quả bằng AJAX; trang chủ có món mới, bán chạy trong tháng, đánh giá cao; giỏ hàng (khách vãng lai lưu trong session, thành viên lưu trong CSDL và gộp khi đăng nhập); thanh toán với mã giảm giá; xem và huỷ đơn; đánh giá món đã nhận.
+- Quản trị (`/admin`): thống kê doanh thu theo tháng/năm, bán chạy, đánh giá cao, chưa bán được, tồn kho thấp; quản lý danh mục, sản phẩm và phân loại, ảnh (kéo thả), đơn hàng theo đúng luồng trạng thái, thành viên, khuyến mãi, duyệt đánh giá.
+- Giao diện sáng và tối (nút mặt trăng trên thanh đầu trang), responsive cho điện thoại, máy tính bảng và máy tính.

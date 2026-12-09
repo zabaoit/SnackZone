@@ -556,7 +556,9 @@ h3, .h3 { font-size: var(--t-h3); line-height: 1.3; font-family: var(--f-text); 
 .shop-layout { display: grid; gap: var(--s-6); align-items: start; }
 @media (min-width: 992px) { .shop-layout { grid-template-columns: 272px minmax(0, 1fr); } }
 .filters { display: grid; gap: var(--s-5); }
-@media (min-width: 992px) { .filters-panel { position: sticky; top: 140px; max-height: calc(100vh - 160px); overflow-y: auto; padding-right: var(--s-2); scrollbar-width: thin; } }
+/* Desktop: the filter column sticks and scrolls inside itself. The selector must outrank Bootstrap's
+   `.offcanvas-lg .offcanvas-body { overflow-y: visible }`, or the list spills over the footer. */
+@media (min-width: 992px) { .offcanvas-lg .offcanvas-body.filters-panel { position: sticky; top: 140px; max-height: calc(100vh - 160px); overflow-y: auto; overscroll-behavior: contain; padding-right: var(--s-2); scrollbar-width: thin; } }
 .filter-group h3 { font-size: 14px; font-weight: 600; margin: 0 0 var(--s-3); display: flex; justify-content: space-between; align-items: center; }
 .filter-group + .filter-group { border-top: 1px solid var(--c-border); padding-top: var(--s-5); }
 .filter-list { display: grid; gap: var(--s-2); font-size: 14px; }

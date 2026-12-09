@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 // Storefront
 Route::get('/', HomeController::class)->name('home');
 Route::get('/san-pham', [ShopController::class, 'index'])->name('shop.index');
+Route::view('/ho-tro', 'pages.help')->name('help');
 Route::get('/san-pham/{product}', [ShopController::class, 'show'])->name('shop.show');
 
 Route::get('/gio-hang', [CartController::class, 'index'])->name('cart.index');

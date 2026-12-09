@@ -320,12 +320,51 @@ h3, .h3 { font-size: var(--t-h3); line-height: 1.3; font-family: var(--f-text); 
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
-.site-footer { border-top: 1px solid var(--c-border); background: var(--c-sunken); margin-top: var(--s-9); padding: var(--s-7) 0 var(--s-5); font-size: var(--t-small); color: var(--c-muted); }
+.site-footer { border-top: 1px solid var(--c-border); background: var(--c-sunken); margin-top: var(--s-9); font-size: var(--t-small); color: var(--c-muted); }
 .site-footer h2 { font-family: var(--f-text); font-size: var(--t-small); font-weight: 600; color: var(--c-text); margin-bottom: var(--s-3); }
 .site-footer a { color: var(--c-muted); text-decoration: none; }
 .site-footer a:hover { color: var(--c-text); text-decoration: underline; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
-.footer-bottom { border-top: 1px solid var(--c-border); margin-top: var(--s-6); padding-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: space-between; }
+/* Service promises strip */
+.footer-perks { border-bottom: 1px solid var(--c-border); padding: var(--s-5) 0; }
+.perks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4) !important; }
+.perks li { display: flex; align-items: center; gap: var(--s-3); }
+.perks .bi { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--c-surface); color: var(--c-action); border: 1px solid var(--c-border); }
+.perks span { display: grid; line-height: 1.35; }
+.perks strong { color: var(--c-text); font-weight: 600; }
+/* Main columns */
+.footer-main { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: var(--s-6); padding: var(--s-7) 0 var(--s-6); }
+.footer-brand p { margin: var(--s-3) 0 var(--s-4); max-width: 38ch; }
+.footer-contact li { display: flex; gap: var(--s-2); align-items: flex-start; }
+.footer-contact .bi { color: var(--c-text); margin-top: 1px; }
+.footer-social { display: flex !important; gap: var(--s-2) !important; margin-top: var(--s-4) !important; }
+.footer-social a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--c-border-strong); color: var(--c-text); }
+.footer-social a:hover { background: var(--c-text); color: var(--c-canvas); text-decoration: none; }
+.footer-bottom { border-top: 1px solid var(--c-border); padding: var(--s-4) 0 var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: space-between; align-items: center; }
+.pay-badges { display: flex !important; gap: var(--s-2) !important; }
+.pay-badges li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--c-surface); border: 1px solid var(--c-border); color: var(--c-text); font-size: 12px; font-weight: 600; }
+@media (max-width: 991.98px) {
+  .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 575.98px) {
+  .perks { grid-template-columns: minmax(0, 1fr); }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Help page */
+.help-layout { display: grid; gap: var(--s-6); align-items: start; }
+@media (min-width: 992px) { .help-layout { grid-template-columns: 240px minmax(0, 1fr); } .help-toc { position: sticky; top: 140px; } }
+.help-toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.help-toc a { display: flex; gap: var(--s-2); align-items: center; padding: 8px 12px; border-radius: var(--r-control, 10px); color: var(--c-text); text-decoration: none; }
+.help-toc a:hover { background: var(--c-sunken); }
+.help-body { display: grid; gap: var(--s-4); }
+.help-body section { scroll-margin-top: 140px; }
+.help-body h2 { font-size: 20px; margin-bottom: var(--s-3); }
+.help-body ol, .help-body ul { padding-left: 1.2em; margin: 0; display: grid; gap: var(--s-2); }
+.faq { border-top: 1px solid var(--c-border); padding: var(--s-3) 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: var(--s-2) 0 0; color: var(--c-muted); }
 
 /* ── Price tag (signature) ─────────────────────────────────────────────── */
 .tag-price {

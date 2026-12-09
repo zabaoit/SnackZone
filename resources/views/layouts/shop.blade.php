@@ -85,36 +85,76 @@
 </main>
 
 <footer class="site-footer">
+  <div class="footer-perks">
+    <div class="container">
+      <ul class="perks">
+        <li><i class="bi bi-truck" aria-hidden="true"></i><span><strong>Miễn phí giao hàng</strong>Đơn từ {{ \App\Support\Money::vnd(\App\Http\Controllers\CheckoutController::FREE_SHIP_FROM) }}</span></li>
+        <li><i class="bi bi-cash-coin" aria-hidden="true"></i><span><strong>Trả tiền khi nhận</strong>Hoặc chuyển khoản</span></li>
+        <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span><strong>Đổi trả 7 ngày</strong>Nếu hàng lỗi, sai vị</span></li>
+        <li><i class="bi bi-patch-check" aria-hidden="true"></i><span><strong>Ghi rõ từng gói</strong>Gram, thành phần, hạn dùng</span></li>
+      </ul>
+    </div>
+  </div>
   <div class="container">
-    <div class="row g-4">
-      <div class="col-12 col-md-5">
+    <div class="footer-main">
+      <div class="footer-brand">
         @include('partials.brand')
-        <p class="mt-3 mb-0" style="max-width: 36ch">Đồ ăn vặt đóng gói theo gram, ghi rõ vị, độ cay, thành phần và hạn dùng.</p>
+        <p>{{ config('shop.tagline') }}</p>
+        <ul class="footer-contact">
+          <li><i class="bi bi-telephone" aria-hidden="true"></i><span>Hotline <a class="mono" href="tel:{{ preg_replace('/\s+/', '', config('shop.hotline')) }}">{{ config('shop.hotline') }}</a></span></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:{{ config('shop.email') }}">{{ config('shop.email') }}</a></li>
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>{{ config('shop.address') }}</span></li>
+          <li><i class="bi bi-clock" aria-hidden="true"></i><span>{{ config('shop.hours') }}</span></li>
+        </ul>
+        @php $socials = array_filter(config('shop.social', [])); @endphp
+        @if ($socials)
+          <ul class="footer-social">
+            @foreach ($socials as $net => $url)
+              <li><a href="{{ $url }}" target="_blank" rel="noopener" aria-label="SnackZone trên {{ ucfirst($net) }}"><i class="bi bi-{{ $net }}" aria-hidden="true"></i></a></li>
+            @endforeach
+          </ul>
+        @endif
       </div>
-      <div class="col-6 col-md-3">
-        <h2>Mua sắm</h2>
+      <nav aria-labelledby="ft-shop">
+        <h2 id="ft-shop">Mua sắm</h2>
         <ul>
+          <li><a href="{{ route('shop.index') }}">Tất cả món</a></li>
           @foreach ($navCategories as $c)
             <li><a href="{{ route('shop.index', ['category' => [$c->slug]]) }}">{{ $c->name }}</a></li>
           @endforeach
+          <li><a href="{{ route('shop.index', ['sort' => 'best']) }}">Bán chạy</a></li>
         </ul>
-      </div>
-      <div class="col-6 col-md-4">
-        <h2>Tài khoản</h2>
+      </nav>
+      <nav aria-labelledby="ft-help">
+        <h2 id="ft-help">Hỗ trợ</h2>
+        <ul>
+          <li><a href="{{ route('help') }}#mua-hang">Hướng dẫn mua hàng</a></li>
+          <li><a href="{{ route('help') }}#giao-hang">Giao hàng và phí ship</a></li>
+          <li><a href="{{ route('help') }}#thanh-toan">Thanh toán</a></li>
+          <li><a href="{{ route('help') }}#doi-tra">Đổi trả và hoàn tiền</a></li>
+          <li><a href="{{ route('help') }}#cau-hoi">Câu hỏi thường gặp</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="ft-account">
+        <h2 id="ft-account">Tài khoản</h2>
         <ul>
           <li><a href="{{ route('cart.index') }}">Giỏ hàng</a></li>
           @auth
             <li><a href="{{ route('account.orders') }}">Đơn hàng của tôi</a></li>
+            @if (auth()->user()->isAdmin())<li><a href="{{ route('admin.dashboard') }}">Trang quản trị</a></li>@endif
           @else
             <li><a href="{{ route('login') }}">Đăng nhập</a></li>
             <li><a href="{{ route('register') }}">Đăng ký thành viên</a></li>
           @endauth
         </ul>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
-      <span>© {{ now()->year }} SnackZone · Đồ án môn học</span>
-      <span>Miễn phí giao hàng cho đơn từ {{ \App\Support\Money::vnd(\App\Http\Controllers\CheckoutController::FREE_SHIP_FROM) }}</span>
+      <span>© {{ now()->year }} SnackZone. Đồ án môn học.</span>
+      <ul class="pay-badges" aria-label="Phương thức thanh toán">
+        <li><i class="bi bi-cash-stack" aria-hidden="true"></i> COD</li>
+        <li><i class="bi bi-bank" aria-hidden="true"></i> Chuyển khoản</li>
+      </ul>
     </div>
   </div>
 </footer>

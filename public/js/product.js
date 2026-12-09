@@ -72,7 +72,7 @@
     } else {
       $line.addClass(current.low ? 'low' : 'ok').html(current.low
         ? '<i class="bi bi-hourglass-split" aria-hidden="true"></i> Sắp hết, chỉ còn ' + current.stock + ' gói'
-        : '<i class="bi bi-check-circle" aria-hidden="true"></i> Còn hàng' + (current.inCart ? ' · giỏ đang có ' + current.inCart : ''));
+        : '<i class="bi bi-check-circle" aria-hidden="true"></i> Còn ' + current.stock + ' gói' + (current.inCart ? ' · giỏ đang có ' + current.inCart : ''));
       $btn.prop('disabled', false).find('span').text('Thêm vào giỏ');
     }
   }

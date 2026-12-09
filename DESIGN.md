@@ -18,7 +18,7 @@ Updated: 2026-12-08
 | Platform | File | Naming |
 | --- | --- | --- |
 | Web (Blade + Bootstrap 5.3 + jQuery) | `public/css/app.css` (`:root` và `[data-bs-theme="dark"]`) | `--c-*`, `--s-*`, `--r-*`, `--t-*`, `--m-*` |
-| Motion baseline | `public/css/interaction-kit.css`, `public/js/interaction-kit.js` | `--ui-*` map sang `--m-*`, `--c-focus` |
+| Motion baseline | CSS thuần trong `public/css/app.css` | `:active` thu nhỏ 0.96, `--ease-pop` cho icon |
 
 Bootstrap đọc token qua `--bs-*` được gán lại trong `app.css`, nên component Bootstrap tự theo theme.
 Đơn vị: CSS px.
@@ -137,7 +137,7 @@ Bán kính trong = bán kính ngoài − inset.
 | lg | 52 | 24 | label 16 | 20 | control |
 
 Variants: primary (action), secondary (viền border-strong trên surface), ghost, danger. Mỗi vùng tác vụ một nút primary.
-States: default, hover, pressed (interaction kit), focus-visible, pending (spinner trong nút, giữ độ rộng), disabled.
+States: default, hover, pressed (`:active` thu nhỏ nhẹ), focus-visible, pending (spinner trong nút, giữ độ rộng), disabled.
 
 ### Input
 

@@ -9,17 +9,7 @@
   var vnd = function (n) { return Number(n || 0).toLocaleString('vi-VN') + 'đ'; };
   var esc = function (s) { return $('<div>').text(s == null ? '' : s).html(); };
 
-  /* ── Interaction kit wiring ─────────────────────────────────────────── */
-  function kit(scope) {
-    var $s = $(scope || document);
-    $s.find('.btn').not('.ui-press').each(function () {
-      var dark = $(this).is('.btn-primary') || $('html').attr('data-bs-theme') === 'dark';
-      $(this).addClass('ui-press ui-focus' + (dark ? ' ui-press--on-dark' : ''));
-    });
-    $s.find('.chip, .opt, .pager-list a, .qty button, .tabs-line a').not('.ui-press').addClass('ui-press ui-focus');
-    $s.find('.shelf-item, .ranked a, .dropdown-item, .receipt li a, .choice').not('.ui-press').addClass('ui-press ui-press--surface ui-focus');
-  }
-  window.TV = { kit: kit, toast: toast, vnd: vnd };
+  window.TV = { toast: toast, vnd: vnd };
 
   /* ── Theme ──────────────────────────────────────────────────────────── */
   $(document).on('click', '[data-theme-toggle]', function () {
@@ -29,7 +19,6 @@
     $html.attr('data-bs-theme', next);
     try { localStorage.setItem('tv-theme', next); } catch (e) { /* private mode */ }
     $(this).attr('aria-label', next === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
-    $('.btn.btn-secondary, .btn.btn-ghost, .btn.btn-danger').toggleClass('ui-press--on-dark', next === 'dark');
   });
 
   /* ── Header shadow once the page scrolls ────────────────────────────── */
@@ -149,7 +138,6 @@
           '</div>' +
         '</div></div>' +
       '</div>').appendTo('body');
-    kit($confirm);
     $confirm.on('click', '[data-confirm-ok]', function () {
       var el = confirmTarget; confirmTarget = null;
       bootstrap.Modal.getOrCreateInstance($confirm[0]).hide();
@@ -174,7 +162,7 @@
     $m.find('.confirm-title').text($el.data('confirm'));
     $m.find('.confirm-text').text($el.data('confirmText') || '').prop('hidden', !$el.data('confirmText'));
     $m.find('[data-confirm-ok]').text($el.data('confirmOk') || 'Đồng ý')
-      .removeClass('btn-primary btn-danger ui-press--on-dark').addClass((tone === 'danger' ? 'btn-danger' : 'btn-primary') + ' ui-press--on-dark');
+      .removeClass('btn-primary btn-danger').addClass(tone === 'danger' ? 'btn-danger' : 'btn-primary');
     $m.find('[data-confirm-cancel]').text($el.data('confirmCancel') || 'Quay lại');
     bootstrap.Modal.getOrCreateInstance($m[0]).show();
   });
@@ -212,11 +200,9 @@
 
   /* Flash messages from the server arrive as data attributes on <body>. */
   $(function () {
-    kit(document);
     var $b = $('body');
     if ($b.data('toast')) { toast($b.data('toast'), 'success'); }
     if ($b.data('toastError')) { toast($b.data('toastError'), 'error'); }
-    if (window.BetterUI) { window.BetterUI.init(document); }
     $('.qty input').trigger('input');
   });
 })(jQuery);

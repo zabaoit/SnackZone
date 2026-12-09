@@ -30,7 +30,7 @@
         $('[data-total]').text(res.total);
         var n = $('[data-chips] [data-remove-filter]').length;
         $('[data-filter-count]').text(n).prop('hidden', n === 0);
-        window.TV.kit($results); window.TV.kit($('[data-summary-count]'));
+       
         var url = base + (qs ? '?' + qs : '');
         if (!opts.fromHistory) { history[opts.replace ? 'replaceState' : 'pushState']({ qs: qs }, '', url); }
         if (opts.scroll) {
@@ -42,7 +42,6 @@
         if (status === 'abort') { return; }
         clearTimeout(skeletonTimer);
         $results.html($('#tpl-error').html());
-        window.TV.kit($results);
       })
       .always(function (_, status) {
         if (status === 'abort') { return; }

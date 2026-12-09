@@ -19,7 +19,6 @@
     var html = $('#tpl-variant').html().replace(/__i__/g, String(next++));
     var $row = $(html).addClass('is-new');
     $rows.append($row);
-    window.TV.kit($row);
     $row.find('input').first().trigger('focus');
   });
   $rows.on('click', '[data-remove-variant]', function () {
@@ -63,7 +62,6 @@
       $('[data-thumbs]').append($t);
     });
     $('[data-no-images]').prop('hidden', dt.files.length > 0 || $('[data-thumbs] [data-existing]').length > 0);
-    window.TV.kit($('[data-thumbs]'));
   }
   function add(files) {
     var rejected = [];

@@ -28,7 +28,7 @@
           <div class="pd-thumbs" role="group" aria-label="Ảnh sản phẩm">
             @foreach ($product->images as $img)
               @continue(!$img->url())
-              <button type="button" class="ui-press ui-focus" data-src="{{ $img->url() }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" aria-label="Xem ảnh {{ $loop->iteration }}"><img src="{{ $img->url() }}" alt=""></button>
+              <button type="button" data-src="{{ $img->url() }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" aria-label="Xem ảnh {{ $loop->iteration }}"><img src="{{ $img->url() }}" alt=""></button>
             @endforeach
           </div>
         @endif

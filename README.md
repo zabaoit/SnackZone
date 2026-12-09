@@ -26,6 +26,28 @@ Hướng thiết kế, token màu, chữ, khoảng cách và component nằm tro
 
 Ảnh sản phẩm tải lên được lưu ở `public/uploads/products`. Món chưa có ảnh sẽ hiện nhãn bao bì vẽ bằng chữ.
 
+## Chạy test
+
+Test chạy trên một CSDL riêng tên `snackshop_test`, để không đụng dữ liệu thật trong `snackshop_db`.
+
+1. Tạo CSDL test từ `snack.sql` (chỉ cần làm một lần). Trong HeidiSQL, mở `snack.sql`, đổi hai chỗ `snackshop_db` ở đầu file thành `snackshop_test` rồi chạy. Hoặc dùng dòng lệnh:
+   ```
+   sed "s/snackshop_db/snackshop_test/g" ../snack.sql | mysql -uroot
+   ```
+2. Nếu MySQL không chạy ở cổng 3307, sửa `DB_PORT` trong `phpunit.xml`.
+3. Chạy `php artisan test`.
+
+Mỗi test chạy trong một transaction và được rollback khi xong, nên chạy bao nhiêu lần CSDL test cũng không đổi. Các file test nằm trong `tests/Feature`:
+
+| File | Kiểm tra |
+|---|---|
+| `TimKiemSanPhamTest` | Tìm theo tên, lọc độ cay và giá ngay trong SQL, phân trang |
+| `DangKyTest` | Đăng ký tạo tài khoản khách, mật khẩu được mã hoá, email trùng bị chặn |
+| `DatHangTest` | Phải đăng nhập mới thanh toán, đặt hàng trừ kho và tính phí ship, không đặt quá tồn kho, khách huỷ đơn chờ thì trả kho, không tự huỷ đơn đã xác nhận |
+| `DanhGiaTest` | Chỉ đánh giá được món trong đơn đã giao của chính mình, đánh giá chờ duyệt |
+| `QuanTriDonHangTest` | Khách không vào được trang quản trị, admin xác nhận, không nhảy cóc trạng thái, giao COD tự ghi đã thanh toán, huỷ đơn trả kho, tài khoản bị khoá bị đăng xuất |
+| `ThongKeTest` | Doanh thu chỉ tính đơn đã thu tiền, đơn chờ thu, bán chạy, tồn kho thấp |
+
 ## Chức năng chính
 
 - Khách: tìm kiếm nhiều tiêu chí (từ khoá, danh mục, giá, độ cay, khối lượng, đóng gói, số sao, còn hàng) lọc và phân trang ở phía máy chủ, tải kết quả bằng AJAX; trang chủ có món mới, bán chạy trong tháng, đánh giá cao; giỏ hàng (khách vãng lai lưu trong session, thành viên lưu trong CSDL và gộp khi đăng nhập); thanh toán với mã giảm giá; xem và huỷ đơn; đánh giá món đã nhận.

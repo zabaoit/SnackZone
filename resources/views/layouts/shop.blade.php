@@ -150,7 +150,7 @@
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>© {{ now()->year }} SnackZone. Đồ án môn học.</span>
+      <span>© {{ now()->year }} SnackZone. Bảo lưu mọi quyền.</span>
       <ul class="pay-badges" aria-label="Phương thức thanh toán">
         <li><i class="bi bi-cash-stack" aria-hidden="true"></i> COD</li>
         <li><i class="bi bi-bank" aria-hidden="true"></i> Chuyển khoản</li>

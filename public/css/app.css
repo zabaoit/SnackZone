@@ -255,6 +255,7 @@ h3, .h3 { font-size: var(--t-h3); line-height: 1.3; font-family: var(--f-text); 
 .invalid-feedback, .field-error { color: var(--c-danger); font-size: 13px; font-weight: 500; display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; }
 .invalid-feedback::before, .field-error::before { content: "\F33A"; font-family: "bootstrap-icons"; font-size: 14px; line-height: 1.35; }
 .is-invalid ~ .invalid-feedback { display: flex; }
+.invalid-feedback:empty, .form-control:not(.is-invalid) ~ .invalid-feedback { display: none; }
 .form-control.is-invalid, .form-select.is-invalid { border-color: var(--c-danger); background-image: none; padding-right: 12px; }
 .input-group > .form-control { min-height: 44px; }
 .input-group-text { background: var(--c-sunken); border-color: var(--c-border-strong); color: var(--c-muted); font-size: 14px; }

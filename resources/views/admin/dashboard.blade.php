@@ -23,15 +23,15 @@
 </div>
 
 <div class="kpis">
-  <div class="kpi"><span class="kpi-label"><i class="bi bi-cash-stack" aria-hidden="true"></i> Doanh thu {{ $period }}</span><span class="kpi-value">{{ Money::vnd($kpi->revenue) }}</span><span class="kpi-sub">Không tính đơn đã huỷ</span></div>
-  <div class="kpi"><span class="kpi-label"><i class="bi bi-receipt" aria-hidden="true"></i> Đơn hàng</span><span class="kpi-value">{{ $kpi->orders }}</span><span class="kpi-sub">Trung bình {{ Money::vnd($kpi->aov) }}/đơn</span></div>
+  <div class="kpi"><span class="kpi-label"><i class="bi bi-cash-stack" aria-hidden="true"></i> Doanh thu {{ $period }}</span><span class="kpi-value">{{ Money::vnd($kpi->revenue) }}</span><span class="kpi-sub">Đã thu tiền · đang chờ thu <strong class="mono">{{ Money::vnd($kpi->awaiting) }}</strong> ({{ $kpi->awaiting_orders }} đơn)</span></div>
+  <div class="kpi"><span class="kpi-label"><i class="bi bi-receipt" aria-hidden="true"></i> Đơn hàng</span><span class="kpi-value">{{ $kpi->orders }}</span><span class="kpi-sub">Không tính đơn huỷ · TB {{ Money::vnd($kpi->aov) }}/đơn đã thu</span></div>
   <div class="kpi"><span class="kpi-label"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Đơn chờ xác nhận</span><span class="kpi-value">{{ $kpi->pending }}</span><a class="kpi-sub" href="{{ route('admin.orders.index', ['status' => 'pending']) }}">Xử lý ngay</a></div>
   <div class="kpi"><span class="kpi-label"><i class="bi bi-person-plus" aria-hidden="true"></i> Thành viên mới</span><span class="kpi-value">{{ $kpi->customers }}</span><span class="kpi-sub">{{ $kpi->pendingReviews }} đánh giá chờ duyệt · <a href="{{ route('admin.reviews.index') }}">Duyệt</a></span></div>
 </div>
 
 <div class="dash-grid">
   <section class="panel" aria-labelledby="rev-title">
-    <div class="panel-head"><h2 id="rev-title">Doanh thu theo tháng, {{ $year }}</h2><span class="t-small text-muted">Rê chuột lên cột để xem số</span></div>
+    <div class="panel-head"><h2 id="rev-title">Doanh thu theo tháng, {{ $year }}</h2><span class="t-small text-muted">Chỉ tính đơn đã thu tiền · rê chuột lên cột để xem số</span></div>
     <div class="bars" role="list">
       @foreach ($series as $s)
         <div role="listitem" @class(['b', 'is-current' => $month === $s['m']]) tabindex="0" aria-label="Tháng {{ $s['m'] }}: {{ Money::vnd($s['revenue']) }}, {{ $s['orders'] }} đơn">

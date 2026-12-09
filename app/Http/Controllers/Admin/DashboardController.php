@@ -25,14 +25,22 @@ class DashboardController extends Controller
 
         $valid = fn ($q) => $q->where('order_status', '!=', 'cancelled');
 
+        // Revenue counts only money actually collected: COD orders become paid when delivered,
+        // bank transfers when the admin records the payment. Unpaid live orders are "awaiting".
+        $paid = fn ($q) => $q->where('order_status', '!=', 'cancelled')->where('payment_status', 'paid');
+
         $kpi = Order::where($valid)->whereBetween('placed_at', [$from, $to])
-            ->selectRaw('COUNT(*) orders, COALESCE(SUM(grand_total),0) revenue, COALESCE(AVG(grand_total),0) aov')->first();
+            ->selectRaw("COUNT(*) orders,
+                COALESCE(SUM(CASE WHEN payment_status = 'paid' THEN grand_total END),0) revenue,
+                COALESCE(AVG(CASE WHEN payment_status = 'paid' THEN grand_total END),0) aov,
+                COALESCE(SUM(CASE WHEN payment_status = 'unpaid' THEN grand_total END),0) awaiting,
+                COUNT(CASE WHEN payment_status = 'unpaid' THEN 1 END) awaiting_orders")->first();
         $kpi->customers = User::where('role', 'customer')->whereBetween('created_at', [$from, $to])->count();
         $kpi->pending = Order::where('order_status', 'pending')->count();
         $kpi->pendingReviews = Review::where('status', 'pending')->count();
 
         // Revenue for each month of the chosen year.
-        $byMonth = Order::where($valid)->whereYear('placed_at', $year)
+        $byMonth = Order::where($paid)->whereYear('placed_at', $year)
             ->selectRaw('MONTH(placed_at) m, SUM(grand_total) revenue, COUNT(*) orders')->groupBy('m')->get()->keyBy('m');
         $series = collect(range(1, 12))->map(fn ($m) => [
             'm' => $m,

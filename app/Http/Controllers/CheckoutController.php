@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Models\ProductVariant;
 use App\Models\Promotion;
+use App\Models\User;
 use App\Services\CartService;
 use App\Support\Money;
 use Illuminate\Http\Request;
@@ -67,10 +68,11 @@ class CheckoutController extends Controller
     public function place(Request $request, CartService $cart)
     {
         $user = $request->user();
+        $request->merge(['recipient_phone' => User::normalizePhone($request->input('recipient_phone'))]);
         $data = $request->validate([
             'address_id' => ['nullable', 'integer'],
             'recipient_name' => ['required_without:address_id', 'nullable', 'string', 'max:120'],
-            'recipient_phone' => ['required_without:address_id', 'nullable', 'regex:/^(0|\+84)\d{9,10}$/'],
+            'recipient_phone' => ['required_without:address_id', 'nullable', 'regex:'.User::PHONE_REGEX],
             'address_line' => ['required_without:address_id', 'nullable', 'string', 'max:255'],
             'ward' => ['required_without:address_id', 'nullable', 'string', 'max:120'],
             'district' => ['required_without:address_id', 'nullable', 'string', 'max:120'],
@@ -80,7 +82,7 @@ class CheckoutController extends Controller
             'promo_code' => ['nullable', 'string', 'max:40'],
             'note' => ['nullable', 'string', 'max:500'],
         ], [
-            'recipient_phone.regex' => 'Số điện thoại cần 10–11 chữ số, bắt đầu bằng 0 hoặc +84.',
+            'recipient_phone.regex' => User::PHONE_MESSAGE,
         ]);
 
         $lines = $cart->lines();

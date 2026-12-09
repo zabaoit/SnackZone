@@ -46,13 +46,14 @@ class AuthController extends Controller
 
     public function register(Request $request, CartService $cart)
     {
+        $request->merge(['phone' => User::normalizePhone($request->input('phone'))]);
         $data = $request->validate([
             'full_name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
-            'phone' => ['nullable', 'regex:/^(0|\+84)\d{9,10}$/', 'unique:users,phone'],
+            'phone' => ['nullable', 'regex:'.User::PHONE_REGEX, 'unique:users,phone'],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ], [
-            'phone.regex' => 'Số điện thoại cần 10–11 chữ số, bắt đầu bằng 0 hoặc +84.',
+            'phone.regex' => User::PHONE_MESSAGE,
             'email.unique' => 'Email này đã có tài khoản. Bạn có thể đăng nhập.',
             'phone.unique' => 'Số điện thoại này đã được dùng cho tài khoản khác.',
         ]);

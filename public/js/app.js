@@ -198,6 +198,27 @@
     else { toast('Đã chép: ' + text, 'success'); }
   });
 
+  /* Số điện thoại: chỉ giữ chữ số, báo lỗi khi rời ô hoặc khi đã gõ đủ 10 số. */
+  var PHONE_MSG = 'Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.';
+  function checkPhone($i, force) {
+    var v = $i.val();
+    var bad = v !== '' && !/^0[35789][0-9]{8}$/.test(v);
+    if (bad && (force || v.length >= 10)) {
+      $i.addClass('is-invalid').attr('aria-invalid', 'true');
+      $('#' + $i.attr('id') + '-error').text(PHONE_MSG);
+    } else if (!bad) {
+      $i.removeClass('is-invalid').removeAttr('aria-invalid');
+    }
+  }
+  $(document).on('input', '[data-phone]', function () {
+    var $i = $(this), v = $i.val().replace(/[^0-9+]/g, '');
+    if (v.indexOf('+84') === 0) { v = '0' + v.slice(3); }
+    v = v.replace(/\+/g, '').slice(0, 10);
+    if (v !== $i.val()) { $i.val(v); }
+    checkPhone($i, false);
+  });
+  $(document).on('blur', '[data-phone]', function () { checkPhone($(this), true); });
+
   /* Flash messages from the server arrive as data attributes on <body>. */
   $(function () {
     var $b = $('body');

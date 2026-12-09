@@ -47,8 +47,8 @@
           </div>
           <div class="col-sm-6">
             <label class="form-label" for="recipient_phone">Số điện thoại</label>
-            <input class="form-control mono @error('recipient_phone') is-invalid @enderror" id="recipient_phone" name="recipient_phone" value="{{ old('recipient_phone', $user->phone) }}" inputmode="tel" autocomplete="tel">
-            @error('recipient_phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <input class="form-control mono @error('recipient_phone') is-invalid @enderror" id="recipient_phone" name="recipient_phone" value="{{ old('recipient_phone', $user->phone) }}" type="tel" inputmode="numeric" maxlength="12" pattern="0[35789][0-9]{8}" data-phone autocomplete="tel" placeholder="0901234567" aria-describedby="recipient_phone-error">
+            <div class="invalid-feedback" id="recipient_phone-error">@error('recipient_phone'){{ $message }}@enderror</div>
           </div>
           <div class="col-12">
             <label class="form-label" for="address_line">Số nhà, tên đường</label>

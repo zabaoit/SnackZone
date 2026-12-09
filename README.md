@@ -14,7 +14,7 @@ Cửa hàng quản lý danh mục, sản phẩm, đơn hàng, khuyến mãi, th�
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 ![jQuery](https://img.shields.io/badge/jQuery-3.7-0769AD?logo=jquery&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-21%20passing-2E7D32)
+![Tests](https://img.shields.io/badge/tests-27%20passing-2E7D32)
 
 [Tính năng](#tính-năng) · [Ảnh chụp](#ảnh-chụp-màn-hình) · [Cài đặt](#cài-đặt) · [Cơ sở dữ liệu](#cơ-sở-dữ-liệu) · [Kiểm thử](#kiểm-thử)
 
@@ -50,7 +50,7 @@ Cửa hàng quản lý danh mục, sản phẩm, đơn hàng, khuyến mãi, th�
 | Đặt hàng | Địa chỉ giao, mã giảm giá, miễn phí giao hàng từ 300.000đ, thanh toán COD hoặc chuyển khoản (hiện sẵn số tài khoản, số tiền, nội dung, có nút chép). |
 | Đơn hàng của tôi | Theo dõi trạng thái, tự huỷ khi đơn còn chờ xác nhận, bấm "Đã nhận hàng" khi đơn đang giao. |
 | Đánh giá | Chỉ đánh giá được món trong đơn **đã giao** của chính mình. Đánh giá chờ cửa hàng duyệt. |
-| Tài khoản | Đăng ký, đăng nhập, mật khẩu mã hoá bcrypt. Tài khoản bị khoá bị đăng xuất ngay. |
+| Tài khoản | Đăng ký, đăng nhập, mật khẩu mã hoá bcrypt, số điện thoại đúng 10 chữ số. Tài khoản bị khoá bị đăng xuất ngay. |
 
 ### Quản trị (`/admin`)
 
@@ -237,7 +237,7 @@ stateDiagram-v2
 
 ## Kiểm thử
 
-Bộ test gồm 21 feature test, chạy trên CSDL riêng `snackshop_test` để không đụng dữ liệu thật. Mỗi test chạy trong một transaction và tự rollback, nên chạy bao nhiêu lần CSDL test cũng không đổi.
+Bộ test gồm 27 feature test, chạy trên CSDL riêng `snackshop_test` để không đụng dữ liệu thật. Mỗi test chạy trong một transaction và tự rollback, nên chạy bao nhiêu lần CSDL test cũng không đổi.
 
 ```bash
 # Tạo CSDL test một lần (đổi tên snackshop_db thành snackshop_test)
@@ -261,6 +261,7 @@ php vendor/bin/phpunit --testdox
 | [`DanhGiaTest`](tests/Feature/DanhGiaTest.php) | Chỉ đánh giá được món trong đơn đã giao của chính mình |
 | [`QuanTriDonHangTest`](tests/Feature/QuanTriDonHangTest.php) | Phân quyền admin, chuyển trạng thái đúng thứ tự, giao COD tự ghi đã thanh toán, khoá tài khoản |
 | [`ThongKeTest`](tests/Feature/ThongKeTest.php) | Doanh thu chỉ tính đơn đã thu tiền, bán chạy, tồn kho thấp |
+| [`SoDienThoaiTest`](tests/Feature/SoDienThoaiTest.php) | Số điện thoại đúng 10 chữ số và đầu số di động, đổi `+84` về `0`, áp dụng cả lúc thanh toán |
 
 ## Cấu trúc thư mục
 
@@ -289,7 +290,7 @@ php vendor/bin/phpunit --testdox
 │   ├── admin/                  # Các trang quản trị
 │   └── pages/help.blade.php    # Trang hỗ trợ khách hàng
 ├── routes/web.php              # Toàn bộ đường dẫn
-├── tests/Feature/              # 21 feature test
+├── tests/Feature/              # 27 feature test
 ├── DESIGN.md                   # Màu, chữ, khoảng cách, component
 └── docs/screenshots/           # Ảnh dùng trong README
 ```

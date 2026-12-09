@@ -18,8 +18,8 @@
       </div>
       <div>
         <label class="form-label" for="phone">Số điện thoại <span class="text-muted fw-normal">(không bắt buộc)</span></label>
-        <input class="form-control mono @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" inputmode="tel" autocomplete="tel" placeholder="0901234567">
-        @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        <input class="form-control mono @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" type="tel" inputmode="numeric" maxlength="12" pattern="0[35789][0-9]{8}" data-phone autocomplete="tel" placeholder="0901234567" aria-describedby="phone-error">
+        <div class="invalid-feedback" id="phone-error">@error('phone'){{ $message }}@enderror</div>
       </div>
       <div>
         <label class="form-label" for="password">Mật khẩu</label>

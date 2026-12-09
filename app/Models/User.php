@@ -33,6 +33,27 @@ class User extends Authenticatable
         ];
     }
 
+    /** Số di động Việt Nam: đúng 10 chữ số, đầu số 03, 05, 07, 08, 09. */
+    public const PHONE_REGEX = '/^0[35789][0-9]{8}$/';
+
+    public const PHONE_MESSAGE = 'Số điện thoại cần đúng 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.';
+
+    /** Bỏ dấu cách, dấu chấm, gạch nối và đổi +84 / 84 ở đầu thành 0. */
+    public static function normalizePhone(?string $phone): ?string
+    {
+        if ($phone === null || trim($phone) === '') {
+            return null;
+        }
+        $phone = preg_replace('/[\s.\-()]/', '', $phone);
+        if (str_starts_with($phone, '+84')) {
+            $phone = '0'.substr($phone, 3);
+        } elseif (str_starts_with($phone, '84') && strlen($phone) === 11) {
+            $phone = '0'.substr($phone, 2);
+        }
+
+        return $phone;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

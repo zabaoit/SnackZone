@@ -35,6 +35,9 @@
       <h2 id="flow-title">Xử lý đơn</h2>
       @if ($forward)
         <p class="t-small text-muted mb-3">Hiện tại: <strong>{{ $order->statusLabel() }}</strong>. Bước tiếp theo là “{{ Order::STATUSES[$forward] }}”.</p>
+        @if ($order->payment_method === 'bank_transfer' && $order->payment_status === 'unpaid')
+          <div class="admin-note mb-3" role="note"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>Khách chọn chuyển khoản nhưng chưa nhận được tiền. Kiểm tra ngân hàng có khoản <strong class="mono">{{ Money::vnd($order->grand_total) }}</strong>, nội dung <strong class="mono">{{ $order->order_code }}</strong>, rồi đổi “Thanh toán” bên dưới thành “Đã thanh toán” trước khi xác nhận đơn.</span></div>
+        @endif
         <form action="{{ route('admin.orders.update', $order) }}" method="post" class="mb-2">
           @csrf @method('PATCH')
           <input type="hidden" name="order_status" value="{{ $forward }}">

@@ -952,3 +952,14 @@ html.theme-fade, html.theme-fade * { transition: background-color var(--m-medium
   .admin-main { padding: var(--s-4) var(--s-4) var(--s-8); }
 }
 @media (prefers-reduced-motion: reduce) { .bars .col i, .variant-table tr.is-new { animation: none; } }
+
+/* ── Chuyển khoản: thông tin tài khoản trên trang đơn ─────────────────── */
+.bank-panel { border-color: var(--c-turmeric); }
+.bank-icon { flex: none; width: 40px; height: 40px; border-radius: var(--r-pill); display: grid; place-items: center; background: color-mix(in srgb, var(--c-turmeric) 22%, transparent); font-size: 18px; }
+.bank-info { display: grid; gap: var(--s-2); margin: 0; }
+.bank-info > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: var(--s-3); padding-block: var(--s-1); border-top: 1px solid var(--c-border); }
+.bank-info dt { font-weight: 500; color: var(--c-muted); }
+.bank-info dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); overflow-wrap: anywhere; }
+@media (max-width: 575.98px) { .bank-info > div { grid-template-columns: 1fr; gap: 0; } }
+.admin-note { display: flex; gap: var(--s-2); padding: var(--s-3); border-radius: var(--r-control); background: color-mix(in srgb, var(--c-turmeric) 16%, transparent); font-size: var(--t-small); }
+.admin-note .bi { flex: none; margin-top: 2px; }

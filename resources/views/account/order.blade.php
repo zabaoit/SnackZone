@@ -19,12 +19,32 @@
       <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
       <div><strong>Đặt hàng thành công.</strong><br>
         @if ($order->payment_method === 'bank_transfer')
-          Vui lòng chuyển khoản <strong class="mono">{{ Money::vnd($order->grand_total) }}</strong> với nội dung <strong class="mono">{{ $order->order_code }}</strong>. Cửa hàng sẽ xác nhận khi nhận được tiền.
+          Đơn đã được giữ hàng cho bạn. Hãy chuyển khoản theo thông tin bên dưới, cửa hàng sẽ xác nhận đơn khi nhận được tiền.
         @else
           Cửa hàng sẽ gọi số <span class="mono">{{ $order->recipient_phone }}</span> để xác nhận trước khi giao.
         @endif
       </div>
     </div>
+  @endif
+
+  @if ($order->payment_method === 'bank_transfer' && $order->payment_status === 'unpaid' && $order->order_status !== 'cancelled')
+    @php $bank = config('shop.bank'); @endphp
+    <section class="panel bank-panel mb-4" aria-labelledby="bank-title">
+      <div class="d-flex align-items-start gap-3 mb-3">
+        <span class="bank-icon" aria-hidden="true"><i class="bi bi-bank"></i></span>
+        <div>
+          <h2 id="bank-title" class="h3 mb-1">Chờ bạn chuyển khoản</h2>
+          <p class="t-small text-muted mb-0">Đơn chưa được thanh toán. Chuyển đúng số tiền và nội dung để cửa hàng đối chiếu nhanh.</p>
+        </div>
+      </div>
+      <dl class="bank-info">
+        <div><dt>Ngân hàng</dt><dd>{{ $bank['name'] }}</dd></div>
+        <div><dt>Số tài khoản</dt><dd><span class="mono">{{ $bank['account'] }}</span> <button type="button" class="btn btn-ghost btn-sm" data-copy="{{ str_replace(' ', '', $bank['account']) }}"><i class="bi bi-copy" aria-hidden="true"></i> Chép</button></dd></div>
+        <div><dt>Chủ tài khoản</dt><dd>{{ $bank['owner'] }}</dd></div>
+        <div><dt>Số tiền</dt><dd><strong class="mono">{{ Money::vnd($order->grand_total) }}</strong> <button type="button" class="btn btn-ghost btn-sm" data-copy="{{ (int) $order->grand_total }}"><i class="bi bi-copy" aria-hidden="true"></i> Chép</button></dd></div>
+        <div><dt>Nội dung</dt><dd><strong class="mono">{{ $order->order_code }}</strong> <button type="button" class="btn btn-ghost btn-sm" data-copy="{{ $order->order_code }}"><i class="bi bi-copy" aria-hidden="true"></i> Chép</button></dd></div>
+      </dl>
+    </section>
   @endif
 
   <div class="cart-grid">

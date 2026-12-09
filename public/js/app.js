@@ -190,12 +190,12 @@
     $q.find('[data-step="1"]').prop('disabled', !(v < max));
   });
 
-  /* Copy promo code */
+  /* Copy a code, account number or amount */
   $(document).on('click', '[data-copy]', function () {
     var $b = $(this), text = $b.data('copy');
     var done = function () { var old = $b.html(); $b.html('<i class="bi bi-check2"></i> Đã chép'); setTimeout(function () { $b.html(old); }, 1600); };
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { toast('Mã: ' + text, 'success'); }); }
-    else { toast('Mã: ' + text, 'success'); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { toast('Đã chép: ' + text, 'success'); }); }
+    else { toast('Đã chép: ' + text, 'success'); }
   });
 
   /* Flash messages from the server arrive as data attributes on <body>. */

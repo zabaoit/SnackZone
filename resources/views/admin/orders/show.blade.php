@@ -27,21 +27,41 @@
     </dl>
   </section>
   <aside class="summary d-grid gap-4">
+    @php
+      $stepLabels = ['confirmed' => ['Xác nhận đơn', 'bi-check2-circle'], 'shipping' => ['Giao cho đơn vị vận chuyển', 'bi-truck'], 'delivered' => ['Khách đã nhận hàng', 'bi-box-seam']];
+      $forward = collect($next)->reject(fn ($s) => $s === 'cancelled')->first();
+    @endphp
+    <section class="panel" aria-labelledby="flow-title">
+      <h2 id="flow-title">Xử lý đơn</h2>
+      @if ($forward)
+        <p class="t-small text-muted mb-3">Hiện tại: <strong>{{ $order->statusLabel() }}</strong>. Bước tiếp theo là “{{ Order::STATUSES[$forward] }}”.</p>
+        <form action="{{ route('admin.orders.update', $order) }}" method="post" class="mb-2">
+          @csrf @method('PATCH')
+          <input type="hidden" name="order_status" value="{{ $forward }}">
+          <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi {{ $stepLabels[$forward][1] }}" aria-hidden="true"></i> {{ $stepLabels[$forward][0] }}</button>
+        </form>
+      @else
+        <p class="t-small text-muted mb-0">Đơn đã {{ mb_strtolower($order->statusLabel()) }}, không đổi trạng thái được nữa.</p>
+      @endif
+      @if (in_array('cancelled', $next, true))
+        <form action="{{ route('admin.orders.update', $order) }}" method="post">
+          @csrf @method('PATCH')
+          <input type="hidden" name="order_status" value="cancelled">
+          <button class="btn btn-secondary w-100 text-danger" type="submit" data-confirm="Huỷ đơn {{ $order->order_code }}? Hàng sẽ được trả về kho."><i class="bi bi-x-circle" aria-hidden="true"></i> Huỷ đơn</button>
+        </form>
+        <p class="t-caption text-muted mt-2 mb-0">Huỷ đơn sẽ trả hàng về kho. Đơn COD chuyển sang “Đã giao” sẽ tự ghi nhận đã thanh toán.</p>
+      @endif
+    </section>
     <form class="panel" action="{{ route('admin.orders.update', $order) }}" method="post">
       @csrf @method('PATCH')
-      <h2>Xử lý đơn</h2>
-      <label class="form-label" for="os">Trạng thái đơn</label>
-      <select class="form-select mb-3" id="os" name="order_status" @disabled(empty($next))>
-        <option value="{{ $order->order_status }}" selected>{{ $order->statusLabel() }} (hiện tại)</option>
-        @foreach ($next as $st)<option value="{{ $st }}">→ {{ Order::STATUSES[$st] }}</option>@endforeach
-      </select>
-      @if (empty($next))<input type="hidden" name="order_status" value="{{ $order->order_status }}"><p class="t-small text-muted">Đơn đã kết thúc, không đổi trạng thái được nữa.</p>@endif
-      <label class="form-label" for="ps">Thanh toán ({{ $order->paymentMethodLabel() }})</label>
-      <select class="form-select mb-2" id="ps" name="payment_status">
-        @foreach (Order::PAYMENT_STATUSES as $k => $l)<option value="{{ $k }}" @selected($order->payment_status === $k)>{{ $l }}</option>@endforeach
-      </select>
-      <p class="t-caption text-muted">Huỷ đơn sẽ trả hàng về kho. Đơn COD chuyển sang “Đã giao” sẽ tự ghi nhận đã thanh toán.</p>
-      <button class="btn btn-primary w-100" type="submit">Cập nhật đơn</button>
+      <h2>Thanh toán</h2>
+      <label class="form-label" for="ps">{{ $order->paymentMethodLabel() }}</label>
+      <div class="d-flex gap-2">
+        <select class="form-select" id="ps" name="payment_status">
+          @foreach (Order::PAYMENT_STATUSES as $k => $l)<option value="{{ $k }}" @selected($order->payment_status === $k)>{{ $l }}</option>@endforeach
+        </select>
+        <button class="btn btn-secondary" type="submit">Lưu</button>
+      </div>
     </form>
     <div class="panel">
       <h2>Khách hàng</h2>

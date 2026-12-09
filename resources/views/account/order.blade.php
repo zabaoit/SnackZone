@@ -83,6 +83,9 @@
         <p class="t-small text-muted mb-0">{{ $order->shippingLine() }}</p>
         @if ($order->note)<p class="t-small mt-3 mb-0"><i class="bi bi-chat-left-text" aria-hidden="true"></i> {{ $order->note }}</p>@endif
       </div>
+      @if (auth()->user()?->isAdmin())
+        <a class="btn btn-primary w-100" href="{{ route('admin.orders.show', $order) }}"><i class="bi bi-gear" aria-hidden="true"></i> Xử lý đơn này trong trang quản trị</a>
+      @endif
       @if ($order->canBeCancelledByCustomer())
         <form action="{{ route('account.orders.cancel', $order) }}" method="post">
           @csrf

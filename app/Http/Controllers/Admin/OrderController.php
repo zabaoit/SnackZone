@@ -36,9 +36,12 @@ class OrderController extends Controller
     public function update(Request $request, Order $order)
     {
         $data = $request->validate([
-            'order_status' => ['required', Rule::in(array_keys(Order::STATUSES))],
-            'payment_status' => ['required', Rule::in(array_keys(Order::PAYMENT_STATUSES))],
+            'order_status' => ['nullable', Rule::in(array_keys(Order::STATUSES))],
+            'payment_status' => ['nullable', Rule::in(array_keys(Order::PAYMENT_STATUSES))],
         ]);
+        // The status buttons and the payment form each send one field; keep the other as it is.
+        $data['order_status'] ??= $order->order_status;
+        $data['payment_status'] ??= $order->payment_status;
         $from = $order->order_status;
         $to = $data['order_status'];
         if ($from !== $to && ! in_array($to, Order::FLOW[$from], true)) {

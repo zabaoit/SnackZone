@@ -17,20 +17,23 @@
 </form>
 <div class="table-wrap">
   <table class="table table-hover">
-    <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Người nhận</th><th class="text-end">Món</th><th class="text-end">Tổng</th><th>Thanh toán</th><th>Trạng thái</th></tr></thead>
+    <thead><tr><th>Mã đơn</th><th>Người nhận</th><th class="text-end">Tổng</th><th>Thanh toán</th><th>Trạng thái</th></tr></thead>
     <tbody>
     @forelse ($orders as $o)
       <tr>
-        <td><a class="mono fw-semibold" href="{{ route('admin.orders.show', $o) }}">{{ $o->order_code }}</a></td>
-        <td class="t-small text-nowrap">{{ $o->placed_at->format('d/m/Y H:i') }}</td>
+        <td class="text-nowrap"><a class="mono fw-semibold" href="{{ route('admin.orders.show', $o) }}">{{ $o->order_code }}</a><div class="t-caption text-muted">{{ $o->placed_at->format('d/m/Y H:i') }}</div></td>
         <td>{{ $o->recipient_name }}<div class="t-caption text-muted mono">{{ $o->recipient_phone }}</div></td>
-        <td class="text-end mono">{{ $o->items_count }}</td>
-        <td class="text-end mono">{{ Money::vnd($o->grand_total) }}</td>
-        <td class="t-small">{{ $o->payment_method === 'cod' ? 'COD' : 'Chuyển khoản' }} · <span class="status status--{{ $o->payment_status }}">{{ $o->paymentStatusLabel() }}</span></td>
-        <td><span class="status status--{{ $o->order_status }}">{{ $o->statusLabel() }}</span></td>
+        <td class="text-end mono text-nowrap">{{ Money::vnd($o->grand_total) }}<div class="t-caption text-muted">{{ $o->items_count }} món</div></td>
+        <td class="t-small text-nowrap">{{ $o->payment_method === 'cod' ? 'COD' : 'Chuyển khoản' }}<div><span class="status status--{{ $o->payment_status }}">{{ $o->paymentStatusLabel() }}</span></div></td>
+        <td class="text-nowrap">
+          <span class="status status--{{ $o->order_status }}">{{ $o->statusLabel() }}</span>
+          @if ($o->order_status === 'pending')
+            <form class="mt-2" action="{{ route('admin.orders.update', $o) }}" method="post">@csrf @method('PATCH')<input type="hidden" name="order_status" value="confirmed"><button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Xác nhận</button></form>
+          @endif
+        </td>
       </tr>
     @empty
-      <tr><td colspan="7"><div class="state border-0"><i class="bi bi-receipt" aria-hidden="true"></i><h2>Không có đơn nào</h2><p>Không có đơn khớp điều kiện lọc.</p></div></td></tr>
+      <tr><td colspan="5"><div class="state border-0"><i class="bi bi-receipt" aria-hidden="true"></i><h2>Không có đơn nào</h2><p>Không có đơn khớp điều kiện lọc.</p></div></td></tr>
     @endforelse
     </tbody>
   </table>

@@ -98,6 +98,7 @@
           </div>
         </div>
         @endif
+        <p class="variant-note mb-3" id="variant-note" role="status" aria-live="polite" hidden></p>
 
         <dl class="facts mb-4" id="pd-facts">
           @if ($flavors->count() === 1)<dt>Hương vị</dt><dd>{{ $default->flavor }}</dd>@endif

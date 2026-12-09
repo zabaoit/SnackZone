@@ -51,8 +51,12 @@
       var axis = $(this).data('axis'), val = String($(this).data('value'));
       $(this).attr('aria-checked', pick[axis] === val ? 'true' : 'false');
       var sel = $.extend({}, pick); sel[axis] = val;
-      var any = match(sel).some(function (v) { return v.stock > 0; });
-      $(this).attr('data-unavailable', any ? 'false' : 'true').attr('title', any ? '' : 'Tổ hợp này đang hết hàng');
+      var found = match(sel);
+      // 'other': this option exists, but not together with the other choices (click switches them).
+      // 'out': this exact combination exists but is out of stock.
+      var state = !found.length ? 'other' : (found.some(function (v) { return v.stock > 0; }) ? 'ok' : 'out');
+      $(this).attr('data-state', state)
+        .attr('title', state === 'out' ? 'Loại này đang hết hàng' : state === 'other' ? 'Không có cùng lựa chọn hiện tại, bấm để chuyển' : '');
     });
 
     var left = Math.max(0, current.stock - current.inCart);
@@ -79,9 +83,17 @@
 
   $(document).on('click', '.opt', function () {
     var axis = $(this).data('axis');
+    var wanted = $.extend({}, pick);
     pick[axis] = String($(this).data('value'));
     current = resolve(axis);
     pick = { flavor: current.flavor, spice: current.spice, weight: current.weight };
+    // Say which other choice changed, so the switch is never silent.
+    var names = { flavor: 'vị', spice: 'độ cay', weight: 'khối lượng' };
+    var values = { flavor: current.flavor, spice: current.spiceLabel, weight: current.weight };
+    var changed = ['flavor', 'spice', 'weight'].filter(function (a) { return a !== axis && wanted[a] !== pick[a]; });
+    $('#variant-note').text(changed.length
+      ? 'Loại ' + $(this).text().trim() + ' chỉ có ' + changed.map(function (a) { return names[a] + ' ' + values[a]; }).join(', ') + ', đã chuyển sang loại này.'
+      : '').prop('hidden', !changed.length);
     render();
   });
   // Arrow keys move inside each radiogroup.

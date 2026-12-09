@@ -1,4 +1,4 @@
-/* Tiệm Vặt — storefront and admin behaviour (jQuery). */
+/* SnackZone — storefront and admin behaviour (jQuery). */
 (function ($) {
   'use strict';
 
@@ -129,9 +129,54 @@
   });
   $(window).on('pageshow', function () { $('.is-pending').each(function () { setPending($(this), false); }); });
 
-  /* Confirm destructive actions */
+  /* Confirm dialog: replaces window.confirm with a themed modal.
+     data-confirm = question (title), data-confirm-text = detail, data-confirm-ok = action label,
+     data-confirm-tone = danger | primary, data-confirm-icon = Bootstrap icon name. */
+  var $confirm = null, confirmTarget = null;
+  function confirmModal() {
+    if ($confirm) { return $confirm; }
+    $confirm = $(
+      '<div class="modal fade confirm-modal" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-describedby="confirmText" aria-hidden="true">' +
+        '<div class="modal-dialog modal-dialog-centered"><div class="modal-content">' +
+          '<div class="modal-body">' +
+            '<span class="confirm-icon" aria-hidden="true"><i class="bi"></i></span>' +
+            '<h2 class="confirm-title" id="confirmTitle"></h2>' +
+            '<p class="confirm-text" id="confirmText"></p>' +
+          '</div>' +
+          '<div class="modal-footer">' +
+            '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-confirm-cancel></button>' +
+            '<button type="button" class="btn" data-confirm-ok></button>' +
+          '</div>' +
+        '</div></div>' +
+      '</div>').appendTo('body');
+    kit($confirm);
+    $confirm.on('click', '[data-confirm-ok]', function () {
+      var el = confirmTarget; confirmTarget = null;
+      bootstrap.Modal.getOrCreateInstance($confirm[0]).hide();
+      if (!el) { return; }
+      if (el.form && el.type === 'submit') {
+        if (el.form.requestSubmit) { el.form.requestSubmit(el); } else { $(el.form).trigger('submit'); }
+      } else if (el.href) {
+        window.location.href = el.href;
+      }
+    });
+    $confirm.on('shown.bs.modal', function () {
+      $confirm.find($confirm.data('tone') === 'danger' ? '[data-confirm-cancel]' : '[data-confirm-ok]').trigger('focus');
+    });
+    return $confirm;
+  }
   $(document).on('click', '[data-confirm]', function (e) {
-    if (!window.confirm($(this).data('confirm'))) { e.preventDefault(); e.stopImmediatePropagation(); }
+    e.preventDefault(); e.stopImmediatePropagation();
+    var $el = $(this), tone = $el.data('confirmTone') || 'danger', $m = confirmModal();
+    confirmTarget = this;
+    $m.data('tone', tone).attr('data-tone', tone);
+    $m.find('.confirm-icon .bi').attr('class', 'bi bi-' + ($el.data('confirmIcon') || (tone === 'danger' ? 'exclamation-triangle' : 'question-circle')));
+    $m.find('.confirm-title').text($el.data('confirm'));
+    $m.find('.confirm-text').text($el.data('confirmText') || '').prop('hidden', !$el.data('confirmText'));
+    $m.find('[data-confirm-ok]').text($el.data('confirmOk') || 'Đồng ý')
+      .removeClass('btn-primary btn-danger ui-press--on-dark').addClass((tone === 'danger' ? 'btn-danger' : 'btn-primary') + ' ui-press--on-dark');
+    $m.find('[data-confirm-cancel]').text($el.data('confirmCancel') || 'Quay lại');
+    bootstrap.Modal.getOrCreateInstance($m[0]).show();
   });
 
   /* Show / hide password */

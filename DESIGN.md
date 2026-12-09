@@ -1,4 +1,4 @@
-# DESIGN.md — Tiệm Vặt (website bán đồ ăn vặt)
+# DESIGN.md — SnackZone (website bán đồ ăn vặt)
 
 > Nguồn giá trị giao diện duy nhất. Đọc hết trước khi sửa giao diện.
 > Dùng giá trị theo vai trò/token. Thiếu vai trò nào thì thêm vào đây và vào `public/css/app.css` cùng lúc.

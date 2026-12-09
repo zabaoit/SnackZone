@@ -47,7 +47,7 @@
         <form action="{{ route('admin.orders.update', $order) }}" method="post">
           @csrf @method('PATCH')
           <input type="hidden" name="order_status" value="cancelled">
-          <button class="btn btn-secondary w-100 text-danger" type="submit" data-confirm="Huỷ đơn {{ $order->order_code }}? Hàng sẽ được trả về kho."><i class="bi bi-x-circle" aria-hidden="true"></i> Huỷ đơn</button>
+          <button class="btn btn-secondary w-100 text-danger" type="submit" data-confirm="Huỷ đơn {{ $order->order_code }}?" data-confirm-text="Hàng trong đơn sẽ được trả về kho. Đơn đã huỷ thì không khôi phục được." data-confirm-ok="Huỷ đơn" data-confirm-cancel="Giữ đơn" data-confirm-icon="x-circle"><i class="bi bi-x-circle" aria-hidden="true"></i> Huỷ đơn</button>
         </form>
         <p class="t-caption text-muted mt-2 mb-0">Huỷ đơn sẽ trả hàng về kho. Đơn COD chuyển sang “Đã giao” sẽ tự ghi nhận đã thanh toán.</p>
       @endif

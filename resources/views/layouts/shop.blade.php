@@ -113,7 +113,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {{ now()->year }} Tiệm Vặt · Đồ án môn học</span>
+      <span>© {{ now()->year }} SnackZone · Đồ án môn học</span>
       <span>Miễn phí giao hàng cho đơn từ {{ \App\Support\Money::vnd(\App\Http\Controllers\CheckoutController::FREE_SHIP_FROM) }}</span>
     </div>
   </div>

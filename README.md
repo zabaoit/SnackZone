@@ -1,4 +1,4 @@
-# Tiệm Vặt: website bán đồ ăn vặt (DACN)
+# SnackZone: website bán đồ ăn vặt (DACN)
 
 Laravel 13 + Blade, Bootstrap 5.3, Bootstrap Icons và jQuery 3.7 (nạp qua CDN jsDelivr), MySQL.
 Hướng thiết kế, token màu, chữ, khoảng cách và component nằm trong [DESIGN.md](DESIGN.md).

@@ -21,7 +21,7 @@
         <td class="text-end text-nowrap">
           <a class="btn btn-ghost btn-sm" href="{{ route('admin.promotions.edit', $p) }}"><i class="bi bi-pencil" aria-hidden="true"></i> Sửa</a>
           <form class="d-inline" action="{{ route('admin.promotions.destroy', $p) }}" method="post">@csrf @method('DELETE')
-            <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Xoá mã {{ $p->code }}? Mã đã dùng sẽ chỉ bị tắt."><i class="bi bi-trash3" aria-hidden="true"></i><span class="visually-hidden">Xoá {{ $p->code }}</span></button>
+            <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Xoá mã {{ $p->code }}?" data-confirm-text="Nếu mã đã có đơn sử dụng, mã sẽ chỉ bị tắt để giữ lịch sử đơn." data-confirm-ok="Xoá mã" data-confirm-icon="trash3"><i class="bi bi-trash3" aria-hidden="true"></i><span class="visually-hidden">Xoá {{ $p->code }}</span></button>
           </form>
         </td>
       </tr>

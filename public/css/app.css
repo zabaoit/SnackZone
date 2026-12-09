@@ -1,4 +1,4 @@
-/* Tiệm Vặt — tokens and components. Values come from DESIGN.md; change both together. */
+/* SnackZone — tokens and components. Values come from DESIGN.md; change both together. */
 
 :root {
   /* Color — light */
@@ -797,6 +797,15 @@ h3, .h3 { font-size: var(--t-h3); line-height: 1.3; font-family: var(--f-text); 
 .modal { --bs-modal-bg: var(--c-surface); --bs-modal-border-color: var(--c-border); --bs-modal-border-radius: var(--r-overlay); --bs-modal-box-shadow: var(--shadow-modal); }
 .modal-content { box-shadow: var(--shadow-modal); }
 .modal-header, .modal-footer { border-color: var(--c-border); }
+/* Confirm dialog (built by app.js from data-confirm attributes) */
+.confirm-modal .modal-dialog { max-width: 420px; }
+.confirm-modal .modal-body { padding: var(--s-6) var(--s-6) var(--s-4); display: grid; justify-items: start; gap: var(--s-2); }
+.confirm-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; margin-bottom: var(--s-2); background: var(--c-danger-soft); color: var(--c-danger); }
+.confirm-modal[data-tone="primary"] .confirm-icon { background: var(--c-action-soft); color: var(--c-action); }
+.confirm-title { margin: 0; font-size: 20px; line-height: 1.3; }
+.confirm-text { margin: 0; color: var(--c-muted); }
+.confirm-modal .modal-footer { border-top: 0; padding: 0 var(--s-6) var(--s-6); gap: var(--s-2); justify-content: stretch; }
+.confirm-modal .modal-footer > .btn { flex: 1 1 0; margin: 0; }
 
 /* ── Tables (account + admin) ──────────────────────────────────────────── */
 .table { --bs-table-bg: transparent; --bs-table-color: var(--c-text); --bs-table-border-color: var(--c-border); --bs-table-hover-bg: var(--c-sunken); --bs-table-hover-color: var(--c-text); font-size: 14px; margin: 0; }

@@ -89,14 +89,14 @@
       @if ($order->canBeReceivedByCustomer())
         <form action="{{ route('account.orders.receive', $order) }}" method="post">
           @csrf
-          <button class="btn btn-primary btn-lg w-100" type="submit" data-confirm="Bạn đã nhận đủ hàng của đơn {{ $order->order_code }}?"><i class="bi bi-box-seam" aria-hidden="true"></i> Đã nhận hàng</button>
+          <button class="btn btn-primary btn-lg w-100" type="submit" data-confirm="Bạn đã nhận được hàng?" data-confirm-text="Xác nhận bạn đã nhận đủ hàng của đơn {{ $order->order_code }}. Đơn sẽ chuyển sang Đã giao và bạn có thể đánh giá từng món." data-confirm-ok="Đã nhận đủ hàng" data-confirm-cancel="Chưa nhận" data-confirm-tone="primary" data-confirm-icon="box-seam"><i class="bi bi-box-seam" aria-hidden="true"></i> Đã nhận hàng</button>
           <p class="t-small text-muted mt-2 mb-0">Bấm khi bạn đã nhận được hàng. Sau đó bạn có thể đánh giá từng món.</p>
         </form>
       @endif
       @if ($order->canBeCancelledByCustomer())
         <form action="{{ route('account.orders.cancel', $order) }}" method="post">
           @csrf
-          <button class="btn btn-danger w-100" type="submit" data-confirm="Huỷ đơn {{ $order->order_code }}? Hàng sẽ được trả lại kho.">Huỷ đơn</button>
+          <button class="btn btn-danger w-100" type="submit" data-confirm="Huỷ đơn {{ $order->order_code }}?" data-confirm-text="Đơn đã huỷ thì không khôi phục được. Nếu vẫn muốn mua, bạn sẽ cần đặt lại." data-confirm-ok="Huỷ đơn" data-confirm-cancel="Giữ đơn" data-confirm-icon="x-circle">Huỷ đơn</button>
           <p class="t-small text-muted mt-2 mb-0">Chỉ huỷ được khi cửa hàng chưa xác nhận.</p>
         </form>
       @endif

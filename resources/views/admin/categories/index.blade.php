@@ -22,7 +22,7 @@
         <td class="text-end text-nowrap">
           <a class="btn btn-ghost btn-sm" href="{{ route('admin.categories.edit', $c) }}"><i class="bi bi-pencil" aria-hidden="true"></i> Sửa</a>
           <form class="d-inline" action="{{ route('admin.categories.destroy', $c) }}" method="post">@csrf @method('DELETE')
-            <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Xoá danh mục “{{ $c->name }}”?" @disabled($c->products_count > 0) title="{{ $c->products_count ? 'Còn sản phẩm nên không xoá được' : '' }}"><i class="bi bi-trash3" aria-hidden="true"></i><span class="visually-hidden">Xoá {{ $c->name }}</span></button>
+            <button class="btn btn-ghost btn-sm" type="submit" data-confirm="Xoá danh mục “{{ $c->name }}”?" data-confirm-text="Danh mục sẽ bị xoá khỏi cửa hàng và không khôi phục được." data-confirm-ok="Xoá danh mục" data-confirm-icon="trash3" @disabled($c->products_count > 0) title="{{ $c->products_count ? 'Còn sản phẩm nên không xoá được' : '' }}"><i class="bi bi-trash3" aria-hidden="true"></i><span class="visually-hidden">Xoá {{ $c->name }}</span></button>
           </form>
         </td>
       </tr>

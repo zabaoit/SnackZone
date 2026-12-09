@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tai-khoan/don-hang', [AccountController::class, 'orders'])->name('account.orders');
     Route::get('/tai-khoan/don-hang/{order}', [AccountController::class, 'show'])->name('account.orders.show');
     Route::post('/tai-khoan/don-hang/{order}/huy', [AccountController::class, 'cancel'])->name('account.orders.cancel');
+    Route::post('/tai-khoan/don-hang/{order}/da-nhan', [AccountController::class, 'receive'])->name('account.orders.receive');
 
     Route::post('/danh-gia', [ReviewController::class, 'store'])->name('reviews.store');
 });

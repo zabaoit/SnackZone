@@ -86,6 +86,13 @@
       @if (auth()->user()?->isAdmin())
         <a class="btn btn-primary w-100" href="{{ route('admin.orders.show', $order) }}"><i class="bi bi-gear" aria-hidden="true"></i> Xử lý đơn này trong trang quản trị</a>
       @endif
+      @if ($order->canBeReceivedByCustomer())
+        <form action="{{ route('account.orders.receive', $order) }}" method="post">
+          @csrf
+          <button class="btn btn-primary btn-lg w-100" type="submit" data-confirm="Bạn đã nhận đủ hàng của đơn {{ $order->order_code }}?"><i class="bi bi-box-seam" aria-hidden="true"></i> Đã nhận hàng</button>
+          <p class="t-small text-muted mt-2 mb-0">Bấm khi bạn đã nhận được hàng. Sau đó bạn có thể đánh giá từng món.</p>
+        </form>
+      @endif
       @if ($order->canBeCancelledByCustomer())
         <form action="{{ route('account.orders.cancel', $order) }}" method="post">
           @csrf

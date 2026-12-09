@@ -47,4 +47,22 @@ class AccountController extends Controller
 
         return back()->with('toast', 'Đã huỷ đơn '.$order->order_code.'.');
     }
+
+    public function receive(Request $request, Order $order)
+    {
+        abort_unless($order->user_id === $request->user()->id, 404);
+        if (! $order->canBeReceivedByCustomer()) {
+            return back()->with('toast_error', 'Chỉ xác nhận đã nhận hàng khi đơn đang được giao.');
+        }
+        DB::transaction(function () use ($order) {
+            $data = ['order_status' => 'delivered', 'delivered_at' => now()];
+            if ($order->payment_method === 'cod') {
+                $data['payment_status'] = 'paid';
+                $order->payments()->where('status', 'pending')->update(['status' => 'success', 'paid_at' => now()]);
+            }
+            $order->update($data);
+        });
+
+        return back()->with('toast', 'Cảm ơn bạn! Đơn '.$order->order_code.' đã được ghi nhận là đã giao. Giờ bạn có thể đánh giá món đã mua.');
+    }
 }

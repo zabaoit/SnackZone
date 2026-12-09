@@ -106,4 +106,9 @@ class Order extends Model
     {
         return $this->order_status === 'pending';
     }
+
+    public function canBeReceivedByCustomer(): bool
+    {
+        return $this->order_status === 'shipping';
+    }
 }

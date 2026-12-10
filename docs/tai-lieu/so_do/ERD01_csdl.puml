@@ -1,0 +1,141 @@
+@startuml
+!include _style.iuml
+title Sơ đồ ERD – CSDL snackshop_db (13 bảng)
+hide circle
+hide empty members
+skinparam linetype ortho
+entity users {
+  * id : bigint <<PK>>
+  --
+  * full_name : varchar(120)
+  * email : varchar(190) <<UK>>
+  phone : varchar(20) <<UK>>
+  * password : varchar(255)
+  * role : enum(customer, admin)
+  * status : enum(active, blocked)
+}
+entity addresses {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * receiver_name, receiver_phone
+  * address_line, ward, district, province
+  * is_default : tinyint
+}
+entity carts {
+  * id <<PK>>
+  --
+  * user_id <<FK, UK>>
+}
+entity cart_items {
+  * id <<PK>>
+  --
+  * cart_id <<FK>>
+  * variant_id <<FK>>
+  * quantity : int > 0
+}
+entity categories {
+  * id <<PK>>
+  --
+  parent_id <<FK>>
+  * name, slug <<UK>>
+  description
+  * is_active
+}
+entity products {
+  * id <<PK>>
+  --
+  * category_id <<FK>>
+  * name, slug <<UK>>
+  short_description, description
+  ingredients, allergens, origin
+  storage_instructions
+  shelf_life_days
+  * is_active
+}
+entity product_variants {
+  * id <<PK>>
+  --
+  * product_id <<FK>>
+  * sku <<UK>>
+  * flavor, spice_level
+  * net_weight_g, packaging_type
+  * price, stock_quantity
+  * low_stock_threshold, is_active
+}
+entity product_images {
+  * id <<PK>>
+  --
+  * product_id <<FK>>
+  * image_path
+  alt_text
+  * sort_order
+}
+entity promotions {
+  * id <<PK>>
+  --
+  * code <<UK>>, name
+  * discount_type, discount_value
+  max_discount_amount, min_order_amount
+  usage_limit, used_count
+  * starts_at, ends_at, is_active
+}
+entity orders {
+  * id <<PK>>
+  --
+  * order_code <<UK>>
+  * user_id <<FK>>
+  address_id <<FK>>
+  promotion_id <<FK>>
+  promotion_code_snapshot
+  * recipient_*, shipping_*
+  * order_status, payment_status, payment_method
+  * subtotal, discount_amount
+  * shipping_fee, grand_total
+  note, placed_at, delivered_at, cancelled_at
+}
+entity order_items {
+  * id <<PK>>
+  --
+  * order_id <<FK>>
+  * variant_id <<FK>>
+  * product_name_snapshot, sku_snapshot
+  * variant_label_snapshot
+  * unit_price, quantity, line_total
+}
+entity payments {
+  * id <<PK>>
+  --
+  * order_id <<FK>>
+  * method, amount, status
+  transaction_ref <<UK>>
+  paid_at
+}
+entity reviews {
+  * id <<PK>>
+  --
+  * user_id <<FK>>
+  * product_id <<FK>>
+  * order_item_id <<FK, UK>>
+  * rating : 1..5
+  comment
+  * status
+}
+users ||--o{ addresses
+users ||--o| carts
+users ||--o{ orders
+users ||--o{ reviews
+carts ||--o{ cart_items
+product_variants ||--o{ cart_items
+categories |o--o{ categories
+categories ||--o{ products
+products ||--|{ product_variants
+products ||--o{ product_images
+products ||--o{ reviews
+orders ||--|{ order_items
+product_variants ||--o{ order_items
+orders ||--o{ payments
+promotions |o--o{ orders
+addresses |o--o{ orders
+order_items ||--o| reviews
+@enduml

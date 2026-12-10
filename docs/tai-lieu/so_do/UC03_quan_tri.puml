@@ -1,0 +1,41 @@
+@startuml
+!include _style.iuml
+title Use case phân rã – Quản trị viên
+left to right direction
+actor "Quản trị viên" as Admin
+rectangle "Trang quản trị (/admin)" {
+  usecase "Đăng nhập quản trị" as L
+  usecase "Xem thống kê\ntheo tháng / năm" as T
+  usecase "Doanh thu, đơn chờ thu" as T1
+  usecase "Bán chạy, đánh giá cao" as T2
+  usecase "Chưa bán được, tồn kho thấp" as T3
+  usecase "Quản lý danh mục\n(thêm, sửa, ẩn, xoá)" as DM
+  usecase "Quản lý sản phẩm\n(thêm, sửa, ẩn/hiện)" as SP
+  usecase "Quản lý phân loại\n(SKU, giá, tồn kho)" as PL
+  usecase "Tải ảnh sản phẩm" as IMG
+  usecase "Quản lý đơn hàng" as DH
+  usecase "Chuyển trạng thái đơn" as DH1
+  usecase "Huỷ đơn (trả kho)" as DH2
+  usecase "Ghi nhận thanh toán" as DH3
+  usecase "Quản lý khuyến mãi" as KM
+  usecase "Quản lý thành viên\n(phân quyền, khoá/mở)" as TV
+  usecase "Duyệt / từ chối đánh giá" as DG
+}
+Admin --> T
+Admin --> DM
+Admin --> SP
+Admin --> DH
+Admin --> KM
+Admin --> TV
+Admin --> DG
+T <.. T1 : <<extend>>
+T <.. T2 : <<extend>>
+T <.. T3 : <<extend>>
+SP ..> PL : <<include>>
+SP <.. IMG : <<extend>>
+DH <.. DH1 : <<extend>>
+DH <.. DH2 : <<extend>>
+DH <.. DH3 : <<extend>>
+T ..> L : <<include>>
+DM ..> L : <<include>>
+@enduml

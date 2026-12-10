@@ -1,0 +1,21 @@
+@startuml
+!include _style.iuml
+title State – Thanh toán (orders.payment_status và payments.status)
+hide empty description
+state "Đơn hàng: payment_status" as OS {
+  state "Chưa thanh toán\n(unpaid)" as unpaid
+  state "Đã thanh toán\n(paid)" as paid
+  state "Đã hoàn tiền\n(refunded)" as refunded
+  [*] --> unpaid : Tạo đơn
+  unpaid --> paid : COD giao thành công\nhoặc admin ghi nhận chuyển khoản
+  paid --> refunded : Admin ghi nhận hoàn tiền
+}
+state "Giao dịch: payments.status" as PS {
+  state "pending" as pp
+  state "success" as ps
+  state "failed" as pf
+  [*] --> pp : Tạo đơn
+  pp --> ps : Đơn chuyển sang paid\n/ ghi paid_at
+  pp --> pf : Đơn bị huỷ
+}
+@enduml

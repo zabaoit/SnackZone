@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+title Sequence – Thêm sản phẩm vào giỏ hàng
+autonumber
+actor "Khách" as U
+boundary "Trang chi tiết\n(shop/show + product.js)" as V
+control "CartController" as C
+control "CartService" as S
+database "Session / MySQL" as DB
+U -> V : Chọn phân loại (vị, độ cay, khối lượng), số lượng
+U -> V : Bấm "Thêm vào giỏ"
+V -> C : POST /gio-hang {variant_id, quantity}
+C -> S : quantityOf(variant) + kiểm tra tồn kho
+alt Vượt tồn kho / phân loại ngừng bán
+  C --> V : thông báo lỗi
+else Hợp lệ
+  C -> S : add(variant_id, quantity)
+  alt Chưa đăng nhập
+    S -> DB : ghi vào session['cart']
+  else Đã đăng nhập
+    S -> DB : carts.firstOrCreate(user_id)\ncart_items.updateOrCreate(variant_id)
+  end
+  C --> V : số lượng món trong giỏ (badge)
+  V --> U : Cập nhật biểu tượng giỏ hàng
+end
+@enduml

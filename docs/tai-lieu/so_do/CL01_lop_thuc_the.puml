@@ -1,0 +1,139 @@
+@startuml
+!include _style.iuml
+title Sơ đồ lớp thực thể (Model Eloquent) – SnackZone
+hide empty members
+skinparam linetype ortho
+class User {
+  -id : bigint
+  -full_name : string
+  -email : string
+  -phone : string
+  -password : string
+  -role : {customer, admin}
+  -status : {active, blocked}
+  +isAdmin() : bool
+  +isBlocked() : bool
+  +{static} normalizePhone(phone) : string
+  +addresses() / orders() / reviews() / cart()
+}
+class Address {
+  -id : bigint
+  -receiver_name : string
+  -receiver_phone : string
+  -address_line, ward, district, province
+  -is_default : bool
+  +fullLine() : string
+}
+class Cart {
+  -id : bigint
+  +items()
+}
+class CartItem {
+  -quantity : int
+  +variant()
+}
+class Category {
+  -id : bigint
+  -name : string
+  -slug : string
+  -description : text
+  -is_active : bool
+  +parent() / children() / products()
+  +scopeActive()
+}
+class Product {
+  -id : bigint
+  -name, slug : string
+  -short_description, description
+  -ingredients : text
+  -allergens : string
+  -origin : string
+  -storage_instructions : text
+  -shelf_life_days : int
+  -is_active : bool
+  +variants() / activeVariants() / images()
+  +scopeWithShopStats()
+}
+class ProductVariant {
+  -sku : string
+  -flavor : string
+  -spice_level : {none, mild, medium, hot, extra_hot}
+  -net_weight_g : decimal
+  -packaging_type : {bag, box, jar, pack}
+  -price : int
+  -stock_quantity : int
+  -low_stock_threshold : int
+  -is_active : bool
+  +label() : string
+  +isLowStock() : bool
+}
+class ProductImage {
+  -image_path : string
+  -alt_text : string
+  -sort_order : int
+  +url() : string
+}
+class Order {
+  -order_code : string
+  -recipient_name, recipient_phone
+  -shipping_* : string
+  -order_status : {pending, confirmed, shipping, delivered, cancelled}
+  -payment_status : {unpaid, paid, refunded}
+  -payment_method : {cod, bank_transfer}
+  -subtotal, discount_amount, shipping_fee, grand_total : int
+  -placed_at, delivered_at, cancelled_at
+  +canBeCancelledByCustomer() : bool
+  +canBeReceivedByCustomer() : bool
+  +statusLabel() : string
+}
+class OrderItem {
+  -product_name_snapshot : string
+  -sku_snapshot : string
+  -variant_label_snapshot : string
+  -unit_price : int
+  -quantity : int
+  -line_total : int
+}
+class Payment {
+  -method : {cod, bank_transfer}
+  -transaction_ref : string
+  -amount : int
+  -status : {pending, success, failed, refunded}
+  -paid_at : datetime
+}
+class Promotion {
+  -code : string
+  -name : string
+  -discount_type : {percent, fixed}
+  -discount_value : decimal
+  -max_discount_amount : int
+  -min_order_amount : int
+  -usage_limit, used_count : int
+  -starts_at, ends_at : datetime
+  -is_active : bool
+  +state() : string
+  +discountFor(subtotal) : [int, string]
+}
+class Review {
+  -rating : 1..5
+  -comment : text
+  -status : {pending, approved, rejected}
+}
+User "1" *-- "0..*" Address
+User "1" *-- "0..1" Cart
+Cart "1" *-- "0..*" CartItem
+CartItem "0..*" --> "1" ProductVariant
+Category "0..1" -- "0..*" Category : cha / con
+Category "1" o-- "0..*" Product
+Product "1" *-- "1..*" ProductVariant
+Product "1" *-- "0..*" ProductImage
+User "1" -- "0..*" Order : đặt >
+Order "1" *-- "1..*" OrderItem
+OrderItem "0..*" --> "1" ProductVariant
+Order "1" *-- "1..*" Payment
+Order "0..*" --> "0..1" Promotion
+Order "0..*" --> "0..1" Address
+OrderItem "1" -- "0..1" Review
+User "1" -- "0..*" Review : viết >
+Product "1" -- "0..*" Review
+@enduml

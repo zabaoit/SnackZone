@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+title Sequence – Khách xác nhận "Đã nhận hàng"
+autonumber
+actor "Khách hàng" as U
+boundary "account/order" as V
+control "AccountController" as C
+entity "Order" as O
+database "MySQL" as DB
+U -> V : Mở đơn đang giao, bấm "Đã nhận hàng"
+V -> U : Hộp thoại xác nhận "Bạn đã nhận được hàng?"
+U -> V : Chọn "Đã nhận đủ hàng"
+V -> C : POST /tai-khoan/don-hang/{order}/da-nhan
+C -> O : order.user_id == user.id ? (không thì 404)
+C -> O : canBeReceivedByCustomer() (order_status = shipping)
+alt Không ở trạng thái đang giao
+  C --> V : lỗi "Chỉ xác nhận đã nhận hàng khi đơn đang được giao."
+else Hợp lệ
+  group DB::transaction
+    C -> DB : UPDATE orders SET order_status = delivered, delivered_at = now()
+    opt COD
+      C -> DB : payment_status = paid; payments -> success
+    end
+  end
+  C --> V : "Cảm ơn bạn! ... Giờ bạn có thể đánh giá món đã mua."
+end
+@enduml

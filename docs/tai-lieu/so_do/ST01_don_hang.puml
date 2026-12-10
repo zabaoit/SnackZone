@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+title State – Trạng thái đơn hàng (orders.order_status)
+hide empty description
+state "Chờ xác nhận\n(pending)" as pending
+state "Đã xác nhận\n(confirmed)" as confirmed
+state "Đang giao\n(shipping)" as shipping
+state "Đã giao\n(delivered)" as delivered
+state "Đã huỷ\n(cancelled)" as cancelled
+[*] --> pending : Khách đặt hàng\n/ trừ kho, payment pending
+pending --> confirmed : Admin "Xác nhận đơn"
+confirmed --> shipping : Admin "Giao cho đơn vị vận chuyển"
+shipping --> delivered : Khách "Đã nhận hàng"\nhoặc admin "Khách đã nhận hàng"\n/ COD: ghi đã thanh toán
+pending --> cancelled : Khách hoặc admin huỷ\n/ trả kho, payment failed
+confirmed --> cancelled : Admin huỷ / trả kho
+shipping --> cancelled : Admin huỷ / trả kho
+delivered --> [*] : Khách đánh giá món
+cancelled --> [*]
+@enduml

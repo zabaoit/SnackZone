@@ -1,0 +1,19 @@
+@startuml
+!include _style.iuml
+title State – Chương trình khuyến mãi (Promotion::state())
+hide empty description
+state "Đã tắt (off)" as off
+state "Sắp diễn ra (scheduled)" as sch
+state "Đang chạy (running)" as run
+state "Hết lượt (used_up)" as used
+state "Hết hạn (expired)" as exp
+[*] --> sch : Tạo mã, starts_at ở tương lai
+[*] --> run : Tạo mã, đang trong thời gian hiệu lực
+sch --> run : Đến starts_at
+run --> used : used_count >= usage_limit
+used --> run : Đơn dùng mã bị huỷ\n(giảm used_count)
+run --> exp : Qua ends_at
+sch --> off : Admin tắt
+run --> off : Admin tắt / xoá mã đã dùng
+off --> run : Admin bật lại
+@enduml

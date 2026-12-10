@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+title Sơ đồ Use case tổng quát – Website bán đồ ăn vặt SnackZone
+left to right direction
+actor "Khách vãng lai" as Guest
+actor "Khách hàng\n(thành viên)" as Customer
+actor "Quản trị viên" as Admin
+Guest <|-- Customer
+rectangle "Hệ thống SnackZone" {
+  usecase "Xem & tìm kiếm sản phẩm" as UC1
+  usecase "Quản lý giỏ hàng" as UC2
+  usecase "Đăng ký / Đăng nhập" as UC3
+  usecase "Đặt hàng & thanh toán" as UC4
+  usecase "Theo dõi đơn hàng" as UC5
+  usecase "Đánh giá sản phẩm đã mua" as UC6
+  usecase "Xem thống kê" as UC7
+  usecase "Quản lý danh mục" as UC8
+  usecase "Quản lý sản phẩm" as UC9
+  usecase "Quản lý đơn hàng" as UC10
+  usecase "Quản lý khuyến mãi" as UC11
+  usecase "Quản lý thành viên" as UC12
+  usecase "Duyệt đánh giá" as UC13
+}
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC6
+UC7 <-- Admin
+UC8 <-- Admin
+UC9 <-- Admin
+UC10 <-- Admin
+UC11 <-- Admin
+UC12 <-- Admin
+UC13 <-- Admin
+@enduml

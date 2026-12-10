@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title Sequence – Đánh giá sản phẩm đã mua và duyệt đánh giá
+autonumber
+actor "Khách hàng" as U
+actor "Quản trị viên" as A
+boundary "account/order →\nshop/show (#reviews)" as V
+control "ReviewController" as C
+control "Admin\\ReviewController" as AC
+database "MySQL" as DB
+U -> V : Ở đơn đã giao, bấm "Đánh giá món này"\n(mở trang sản phẩm, phần đánh giá)
+U -> V : Chọn số sao, viết nhận xét cho một món
+V -> C : POST /danh-gia {order_item_id, rating, comment}
+C -> DB : nạp order_item + order + review
+alt Dòng hàng không thuộc khách
+  C --> V : 403
+else Đơn chưa giao
+  C --> V : "Bạn chỉ có thể đánh giá sau khi đã nhận hàng."
+else Đã đánh giá rồi
+  C --> V : "Sản phẩm này trong đơn đã được bạn đánh giá."
+else Hợp lệ
+  C -> DB : INSERT reviews (status = pending)
+  C --> V : "Đánh giá sẽ hiển thị sau khi cửa hàng duyệt."
+end
+A -> AC : PATCH /admin/reviews/{id} {status = approved | rejected}
+AC -> DB : UPDATE reviews SET status
+note right : Chỉ đánh giá "approved" được tính\nvào điểm trung bình và hiển thị.
+@enduml

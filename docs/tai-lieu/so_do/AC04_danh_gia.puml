@@ -1,0 +1,35 @@
+@startuml
+!include _style.iuml
+title Activity – Đánh giá sản phẩm
+|Khách hàng|
+start
+:Mở "Đơn hàng của tôi", chọn đơn đã giao;
+:Bấm "Đánh giá món này"\n(mở trang sản phẩm, phần đánh giá);
+:Chọn số sao (1–5), viết nhận xét (tối đa 1000 ký tự);
+:Bấm "Gửi đánh giá";
+|Hệ thống|
+if (Dòng hàng thuộc đơn của khách?) then (không)
+  :Trả lỗi 403;
+  stop
+endif
+if (Đơn đã giao?) then (không)
+  :Báo "chỉ đánh giá sau khi đã nhận hàng";
+  stop
+endif
+if (Món này đã được đánh giá?) then (rồi)
+  :Báo "đã được bạn đánh giá";
+  stop
+endif
+:Lưu review (status = pending);
+|Quản trị viên|
+:Mở trang Đánh giá, lọc "Chờ duyệt";
+if (Nội dung phù hợp?) then (có)
+  :Duyệt (approved);
+  |Hệ thống|
+  :Hiện trên trang sản phẩm,\ntính vào điểm trung bình;
+else (không)
+  |Quản trị viên|
+  :Từ chối (rejected);
+endif
+stop
+@enduml

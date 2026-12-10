@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+title Activity – Thêm / sửa sản phẩm (quản trị viên)
+|Quản trị viên|
+start
+:Mở Sản phẩm, bấm "Thêm sản phẩm" hoặc "Sửa";
+:Nhập tên, slug, chọn danh mục (combo box);
+:Nhập mô tả, thành phần, dị ứng, xuất xứ,\nbảo quản, hạn dùng (ngày);
+repeat
+  :Thêm phân loại: SKU, vị, độ cay, khối lượng,\nđóng gói, giá, tồn kho, ngưỡng cảnh báo;
+repeat while (Thêm phân loại khác?) is (có)
+-> không;
+:Kéo thả ảnh (tối đa 8 ảnh, jpg/png/webp, <= 3 MB);
+:Bấm "Lưu";
+|Hệ thống|
+if (Hợp lệ? (slug, SKU không trùng, >= 1 phân loại)) then (không)
+  :Hiện lỗi từng trường;
+  stop
+else (có)
+  :Transaction: lưu products,\nđồng bộ product_variants,\nlưu product_images;
+  :Thông báo "Đã lưu thay đổi";
+endif
+stop
+@enduml

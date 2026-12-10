@@ -1,0 +1,136 @@
+@startuml
+!include _style.iuml
+title Sơ đồ lớp thiết kế (MVC) – Controller, Service, Model
+hide empty members
+skinparam linetype ortho
+package "Controllers (khách)" {
+  class HomeController {
+    +__invoke()
+  }
+  class ShopController {
+    +index()
+    +show(product)
+  }
+  class CartController {
+    +index()
+    +add()
+    +update(variant)
+    +remove(variant)
+  }
+  class AuthController {
+    +showLogin()
+    +login()
+    +showRegister()
+    +register()
+    +logout()
+  }
+  class CheckoutController {
+    +show()
+    +promo()
+    +place()
+    +{static} shippingFor(subtotal)
+  }
+  class AccountController {
+    +orders()
+    +show(order)
+    +cancel(order)
+    +receive(order)
+  }
+  class ReviewController {
+    +store()
+  }
+}
+package "Controllers (Admin)" {
+  class DashboardController {
+    +__invoke()
+  }
+  class CategoryController {
+    +index()
+    +create()
+    +store()
+    +edit()
+    +update()
+    +destroy()
+  }
+  class ProductController {
+    +index()
+    +create()
+    +store()
+    +edit()
+    +update()
+    +toggle()
+  }
+  class OrderController {
+    +index()
+    +show()
+    +update()
+  }
+  class PromotionController {
+    +index()
+    +create()
+    +store()
+    +edit()
+    +update()
+    +destroy()
+  }
+  class UserController {
+    +index()
+    +update()
+  }
+  class "ReviewController " as AReview {
+    +index()
+    +update()
+  }
+}
+package "Middleware" {
+  class EnsureAdmin {
+    +handle()
+  }
+  class LogoutBlockedUser {
+    +handle()
+  }
+}
+package "Services" {
+  class CatalogService {
+    +filtersFrom(request) : array
+    +search(filters) : Paginator
+    +facets() : array
+    +newest(limit) / topRated(limit)
+    +bestSellers(limit) : array
+  }
+  class CartService {
+    +lines() / count() / subtotal()
+    +add(variant, qty) / set(variant, qty)
+    +clear()
+    +mergeSessionInto(user)
+  }
+}
+package "Models" {
+  class Product
+  class ProductVariant
+  class Order
+  class Promotion
+  class User
+  class Review
+  class Category
+}
+HomeController ..> CatalogService
+ShopController ..> CatalogService
+CartController ..> CartService
+AuthController ..> CartService
+CheckoutController ..> CartService
+CheckoutController ..> Promotion
+CheckoutController ..> Order
+AccountController ..> Order
+ReviewController ..> Review
+CatalogService ..> Product
+CartService ..> ProductVariant
+DashboardController ..> Order
+CategoryController ..> Category
+ProductController ..> Product
+OrderController ..> Order
+PromotionController ..> Promotion
+UserController ..> User
+AReview ..> Review
+EnsureAdmin ..> User
+@enduml

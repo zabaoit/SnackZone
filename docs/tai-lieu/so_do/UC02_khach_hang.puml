@@ -1,0 +1,47 @@
+@startuml
+!include _style.iuml
+title Use case phân rã – Khách hàng
+left to right direction
+actor "Khách vãng lai" as Guest
+actor "Khách hàng" as Customer
+Guest <|-- Customer
+rectangle "Phía cửa hàng (storefront)" {
+  usecase "Xem trang chủ\n(mới, bán chạy, đánh giá cao)" as H
+  usecase "Tìm kiếm sản phẩm" as S
+  usecase "Lọc theo danh mục, vị,\nđộ cay, đóng gói, giá, sao" as F
+  usecase "Sắp xếp & phân trang" as P
+  usecase "Xem chi tiết sản phẩm" as D
+  usecase "Thêm vào giỏ hàng" as C1
+  usecase "Cập nhật / xoá món trong giỏ" as C2
+  usecase "Đăng ký tài khoản" as R
+  usecase "Đăng nhập" as L
+  usecase "Đăng xuất" as LO
+  usecase "Đặt hàng" as O
+  usecase "Áp mã giảm giá" as PR
+  usecase "Chọn địa chỉ giao hàng" as AD
+  usecase "Chọn thanh toán\n(COD / chuyển khoản)" as PM
+  usecase "Xem đơn hàng của tôi" as MO
+  usecase "Huỷ đơn chờ xác nhận" as CA
+  usecase "Xác nhận đã nhận hàng" as RC
+  usecase "Đánh giá món đã mua" as RV
+}
+Guest --> H
+Guest --> S
+Guest --> D
+Guest --> C1
+Guest --> C2
+Guest --> R
+Guest --> L
+S <.. F : <<extend>>
+S <.. P : <<extend>>
+Customer --> O
+Customer --> MO
+Customer --> LO
+Customer --> RV
+O ..> AD : <<include>>
+O ..> PM : <<include>>
+O <.. PR : <<extend>>
+MO <.. CA : <<extend>>
+MO <.. RC : <<extend>>
+O ..> L : <<include>>
+@enduml

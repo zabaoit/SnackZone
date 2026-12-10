@@ -1,0 +1,37 @@
+@startuml
+!include _style.iuml
+title Sequence – Đặt hàng (thanh toán)
+autonumber
+actor "Khách hàng" as U
+boundary "Trang /thanh-toan\n(shop/checkout)" as V
+control "CheckoutController" as C
+control "CartService" as S
+entity "Promotion" as P
+database "MySQL" as DB
+U -> V : Mở trang thanh toán
+V -> C : GET /thanh-toan
+C -> S : lines(), subtotal()
+C --> V : giỏ hàng, phí ship, địa chỉ đã lưu
+opt Nhập mã giảm giá
+  U -> V : nhập mã, bấm "Áp dụng"
+  V -> C : POST /thanh-toan/ma-giam-gia (AJAX)
+  C -> P : discountFor(subtotal)
+  C --> V : số tiền giảm + tổng mới (hoặc lý do không áp dụng)
+end
+U -> V : Chọn địa chỉ, phương thức thanh toán, bấm "Đặt hàng"
+V -> C : POST /thanh-toan
+C -> C : chuẩn hoá & validate (SĐT 10 số, địa chỉ, COD/chuyển khoản)
+group DB::transaction
+  C -> DB : SELECT product_variants ... FOR UPDATE (khoá tồn kho)
+  alt Hết hàng / không đủ số lượng
+    C --> V : lỗi "... chỉ còn N sản phẩm"
+  end
+  C -> P : discountFor(subtotal), increment(used_count)
+  C -> DB : INSERT orders (pending, unpaid, phí ship 25.000đ hoặc 0đ)
+  C -> DB : INSERT order_items (bản chụp tên, SKU, giá)
+  C -> DB : UPDATE product_variants SET stock_quantity = stock_quantity - qty
+  C -> DB : INSERT payments (status = pending)
+  C -> S : clear()
+end
+C --> U : chuyển tới /tai-khoan/don-hang/{mã đơn}
+@enduml

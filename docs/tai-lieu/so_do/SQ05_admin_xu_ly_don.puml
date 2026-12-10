@@ -1,0 +1,39 @@
+@startuml
+!include _style.iuml
+title Sequence – Quản trị viên xử lý đơn hàng (một nút bấm cho mỗi bước)
+autonumber
+actor "Quản trị viên" as A
+boundary "admin/orders/show" as V
+control "Admin\\OrderController" as C
+entity "Order" as O
+database "MySQL" as DB
+A -> V : Mở chi tiết đơn
+V -> C : GET /admin/orders/{order_code}
+C -> DB : nạp order + items + payments + promotion
+C --> V : Hiện nút bước kế tiếp theo Order::FLOW
+A -> V : Bấm "Xác nhận đơn" / "Giao cho đơn vị vận chuyển"\n/ "Khách đã nhận hàng" / "Huỷ đơn"
+V -> C : PATCH /admin/orders/{order} {order_status}
+C -> O : kiểm tra FLOW[from] chứa to?
+alt Chuyển sai thứ tự
+  C --> V : lỗi "Không thể chuyển đơn từ ... sang ..."
+else Hợp lệ
+  group DB::transaction
+    opt to = cancelled
+      C -> DB : trả lại stock_quantity cho từng dòng
+      C -> DB : giảm promotions.used_count
+      C -> DB : payments pending -> failed
+    end
+    opt to = delivered
+      C -> O : delivered_at = now()
+      opt payment_method = cod
+        C -> O : payment_status = paid
+      end
+    end
+    C -> DB : UPDATE orders
+    opt payment_status = paid
+      C -> DB : payments pending -> success, paid_at
+    end
+  end
+  C --> V : thông báo "Đơn ...: <trạng thái> · <thanh toán>"
+end
+@enduml

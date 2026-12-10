@@ -1,0 +1,56 @@
+@startuml
+!include _style.iuml
+title Activity – Mua hàng và đặt hàng
+|Khách hàng|
+start
+:Tìm kiếm / duyệt sản phẩm;
+:Xem chi tiết, chọn phân loại và số lượng;
+:Thêm vào giỏ hàng;
+|Hệ thống|
+if (Còn đủ hàng?) then (không)
+  :Báo "Phân loại này đã hết hàng"\nhoặc số lượng còn thêm được;
+  |Khách hàng|
+  stop
+else (có)
+  :Lưu giỏ (session hoặc bảng carts);
+endif
+|Khách hàng|
+:Mở giỏ hàng, bấm "Thanh toán";
+|Hệ thống|
+if (Đã đăng nhập?) then (chưa)
+  :Chuyển tới trang đăng nhập;
+  |Khách hàng|
+  :Đăng nhập / đăng ký;
+  |Hệ thống|
+  :Gộp giỏ, quay lại trang thanh toán;
+else (rồi)
+endif
+|Khách hàng|
+:Chọn địa chỉ đã lưu hoặc nhập địa chỉ mới;
+:Chọn COD hoặc chuyển khoản;
+if (Có mã giảm giá?) then (có)
+  :Nhập mã, bấm Áp dụng;
+  |Hệ thống|
+  if (Mã còn hiệu lực và đủ đơn tối thiểu?) then (có)
+    :Tính tiền giảm (có trần mức giảm);
+  else (không)
+    :Báo lý do không áp dụng;
+  endif
+else (không)
+endif
+|Khách hàng|
+:Bấm "Đặt hàng";
+|Hệ thống|
+:Mở transaction, khoá dòng tồn kho;
+if (Mọi món còn đủ hàng?) then (không)
+  :Huỷ transaction, báo món thiếu hàng;
+  stop
+else (có)
+  :Tạo đơn (pending, unpaid)\nphí ship 25.000đ, miễn phí từ 300.000đ;
+  :Tạo order_items với bản chụp tên, SKU, giá;
+  :Trừ tồn kho, tạo payment (pending);
+  :Xoá giỏ, commit;
+  :Hiện trang chi tiết đơn\n(+ thông tin chuyển khoản nếu chọn chuyển khoản);
+endif
+stop
+@enduml

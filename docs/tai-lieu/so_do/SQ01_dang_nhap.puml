@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+title Sequence – Đăng nhập
+autonumber
+actor "Người dùng" as U
+boundary "Trang đăng nhập\n(auth/login)" as V
+control "AuthController" as C
+control "CartService" as CS
+entity "User" as M
+database "MySQL\nsnackshop_db" as DB
+U -> V : Nhập email, mật khẩu, bấm "Đăng nhập"
+V -> C : POST /dang-nhap (throttle 10 lần/phút)
+C -> C : validate(email, password)
+C -> M : Auth::attempt(credentials)
+M -> DB : SELECT * FROM users WHERE email = ?
+DB --> M : bản ghi user
+alt Sai email hoặc mật khẩu
+  C --> V : lỗi "Email hoặc mật khẩu chưa đúng."
+else Tài khoản bị khoá (status = blocked)
+  C -> C : Auth::logout()
+  C --> V : lỗi "Tài khoản này đang bị khoá..."
+else Hợp lệ
+  C -> C : session()->regenerate()
+  C -> CS : mergeSessionInto(user)
+  CS -> DB : gộp giỏ session vào carts / cart_items
+  alt role = admin
+    C --> U : chuyển tới /admin (Thống kê)
+  else role = customer
+    C --> U : chuyển tới trang chủ, thông báo "Chào ..."
+  end
+end
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!include _style.iuml
+title Activity – Đăng ký tài khoản
+|Khách|
+start
+:Mở trang /dang-ky;
+:Nhập họ tên, email, số điện thoại (tuỳ chọn),\nmật khẩu và xác nhận mật khẩu;
+:Bấm "Tạo tài khoản";
+|Hệ thống|
+:Chuẩn hoá số điện thoại (bỏ dấu cách, +84 -> 0);
+if (Dữ liệu hợp lệ?\n- email đúng định dạng, chưa tồn tại\n- SĐT 10 số, đầu 03/05/07/08/09, chưa dùng\n- mật khẩu >= 8 ký tự, có chữ và số\n- xác nhận khớp) then (không)
+  :Hiện lỗi cạnh từng ô nhập;
+  |Khách|
+  :Sửa thông tin;
+  stop
+else (có)
+  |Hệ thống|
+  :Tạo users (role = customer, status = active,\nmật khẩu băm bcrypt);
+  :Đăng nhập tự động, tạo lại session;
+  :Gộp giỏ hàng khách vãng lai vào tài khoản;
+  :Chuyển về trang chủ, chào "Tạo tài khoản thành công";
+endif
+stop
+@enduml

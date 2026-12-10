@@ -1,0 +1,26 @@
+@startuml
+!include _style.iuml
+title Sequence – Tìm kiếm, lọc và phân trang sản phẩm
+autonumber
+actor "Khách" as U
+boundary "Trang /san-pham\n(shop/index + shop.js)" as V
+control "ShopController" as C
+control "CatalogService" as S
+entity "Product / ProductVariant" as M
+database "MySQL" as DB
+U -> V : Nhập từ khoá, chọn bộ lọc\n(danh mục, vị, độ cay, giá, sao, còn hàng)
+V -> C : GET /san-pham?q=...&spice[]=...&page=n (AJAX, partial=1)
+C -> S : filtersFrom(request)
+S --> C : mảng tiêu chí đã chuẩn hoá
+C -> S : search(filters)
+S -> M : baseQuery() + where/whereHas theo tiêu chí
+M -> DB : SELECT ... WHERE ... ORDER BY ... LIMIT per_page OFFSET ...
+DB --> M : 1 trang kết quả + tổng số dòng
+M --> S : LengthAwarePaginator
+S --> C : kết quả phân trang
+C -> S : facets()
+S -> DB : đếm số món theo vị, độ cay, đóng gói, khoảng giá
+C --> V : HTML phần kết quả (shop/partials/results)
+V --> U : Hiển thị lưới sản phẩm + thanh phân trang
+note over S, DB : Mọi bộ lọc chạy trong câu SQL.\nTrình duyệt chỉ nhận đúng một trang kết quả.
+@enduml

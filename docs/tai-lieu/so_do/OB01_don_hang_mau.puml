@@ -1,0 +1,107 @@
+@startuml
+!include _style.iuml
+title Sơ đồ đối tượng – Đơn AV-DEMO-0001 của khách Nguyễn An (dữ liệu mẫu snack.sql)
+object "an : User" as u {
+  id = 2
+  full_name = "Nguyễn An"
+  email = "an@snack.local"
+  phone = "0900000002"
+  role = customer
+  status = active
+}
+object "diaChi1 : Address" as a {
+  id = 1
+  receiver_name = "Nguyễn An"
+  address_line = "12 Đường Số 1"
+  district = "Quận 3"
+  province = "TP. Hồ Chí Minh"
+  is_default = true
+}
+object "khoSnackMan : Category" as c {
+  id = 1
+  name = "Khô và snack mặn"
+  slug = "kho-snack-man"
+}
+object "khoGa : Product" as p {
+  id = 1
+  name = "Khô gà lá chanh"
+  allergens = "Có thể chứa đậu nành"
+  origin = "Việt Nam"
+  shelf_life_days = 180
+}
+object "kg100 : ProductVariant" as v1 {
+  id = 1
+  sku = "KG-100-IT"
+  flavor = "Lá chanh"
+  spice_level = mild
+  net_weight_g = 100
+  price = 39000
+}
+object "kg200 : ProductVariant" as v2 {
+  id = 2
+  sku = "KG-200-IT"
+  flavor = "Lá chanh"
+  spice_level = mild
+  net_weight_g = 200
+  price = 72000
+}
+object "anvat10 : Promotion" as km {
+  id = 1
+  code = "ANVAT10"
+  discount_type = percent
+  discount_value = 10
+  max_discount_amount = 30000
+  min_order_amount = 100000
+}
+object "AV-DEMO-0001 : Order" as o {
+  id = 1
+  order_status = delivered
+  payment_status = paid
+  payment_method = cod
+  subtotal = 150000
+  discount_amount = 15000
+  shipping_fee = 15000
+  grand_total = 150000
+}
+object "dong1 : OrderItem" as oi1 {
+  id = 1
+  sku_snapshot = "KG-100-IT"
+  unit_price = 39000
+  quantity = 2
+  line_total = 78000
+}
+object "dong2 : OrderItem" as oi2 {
+  id = 2
+  sku_snapshot = "KG-200-IT"
+  unit_price = 72000
+  quantity = 1
+  line_total = 72000
+}
+object "tt1 : Payment" as pay {
+  id = 1
+  method = cod
+  transaction_ref = "DEMO-COD-0001"
+  amount = 150000
+  status = success
+}
+object "dg1 : Review" as r {
+  id = 1
+  rating = 5
+  comment = "Khô gà ngon, giao nhanh"
+  status = approved
+}
+u -- a
+u -- o
+o -- a
+o -- km
+o -- oi1
+o -- oi2
+o -- pay
+oi1 -- v1
+oi2 -- v2
+v1 -- p
+v2 -- p
+p -- c
+oi1 -- r
+u -- r
+@enduml

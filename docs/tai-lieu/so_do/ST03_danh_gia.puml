@@ -1,0 +1,14 @@
+@startuml
+!include _style.iuml
+title State – Đánh giá (reviews.status)
+hide empty description
+state "Chờ duyệt\n(pending)" as p
+state "Đã duyệt\n(approved)" as a
+state "Đã từ chối\n(rejected)" as r
+[*] --> p : Khách gửi đánh giá\n(đơn đã giao)
+p --> a : Admin duyệt
+p --> r : Admin từ chối
+a --> r : Admin đổi ý
+r --> a : Admin đổi ý
+a : Hiển thị trên trang sản phẩm,\ntính vào điểm trung bình
+@enduml

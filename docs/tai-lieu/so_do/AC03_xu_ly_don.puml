@@ -1,0 +1,40 @@
+@startuml
+!include _style.iuml
+title Activity – Xử lý đơn hàng (quản trị viên và khách hàng)
+|Quản trị viên|
+start
+:Mở danh sách đơn, lọc "Chờ xác nhận";
+:Mở chi tiết đơn;
+if (Đơn hợp lệ / đã nhận chuyển khoản?) then (không)
+  :Bấm "Huỷ đơn" và xác nhận;
+  |Hệ thống|
+  :Trả hàng về kho, giảm lượt dùng mã,\npayment -> failed, cancelled_at;
+  stop
+else (có)
+  |Quản trị viên|
+  :Bấm "Xác nhận đơn";
+  |Hệ thống|
+  :order_status = confirmed;
+endif
+|Quản trị viên|
+:Đóng gói, bấm "Giao cho đơn vị vận chuyển";
+|Hệ thống|
+:order_status = shipping;
+if (Ai ghi nhận đã nhận hàng?) then (khách hàng)
+  |Khách hàng|
+  :Nhận hàng, bấm "Đã nhận hàng";
+else (quản trị viên)
+  |Quản trị viên|
+  :Bấm "Khách đã nhận hàng"\n(khách báo qua điện thoại / đơn vị vận chuyển);
+endif
+|Hệ thống|
+:order_status = delivered, delivered_at = now();
+if (Thanh toán COD?) then (có)
+  :payment_status = paid, payment -> success;
+else (chuyển khoản)
+  :Giữ trạng thái thanh toán do admin đã ghi nhận;
+endif
+|Khách hàng|
+:Đánh giá từng món trong đơn;
+stop
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include _style.iuml
+title State – Tài khoản thành viên (users.status)
+hide empty description
+state "Hoạt động (active)" as a
+state "Bị khoá (blocked)" as b
+[*] --> a : Đăng ký
+a --> b : Admin khoá\n/ đăng xuất ngay ở request kế tiếp
+b --> a : Admin mở khoá
+@enduml
